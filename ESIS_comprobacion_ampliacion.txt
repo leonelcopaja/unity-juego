@@ -1,0 +1,245 @@
+OK Tres pisos conservados
+OK Ampliación aplicada
+OK Nivel 1 · ingreso y auditorios / Laboratorio A tiene dos puertas
+OK Laboratorio A asiento elevado
+OK Nivel 1 · ingreso y auditorios / Laboratorio B tiene dos puertas
+OK Laboratorio B asiento elevado
+OK Nivel 1 · ingreso y auditorios / Aula con desnivel tiene dos puertas
+OK Aula con desnivel asiento elevado
+OK Nivel 1 · ingreso y auditorios / Aula normal tiene dos puertas
+OK Aula normal asiento elevado
+OK Nivel 2 · aulas y oficinas / Laboratorio A tiene dos puertas
+OK Laboratorio A asiento elevado
+OK Nivel 2 · aulas y oficinas / Laboratorio B tiene dos puertas
+OK Laboratorio B asiento elevado
+OK Nivel 2 · aulas y oficinas / Aula de teoría tiene dos puertas
+OK Aula de teoría asiento elevado
+OK Nivel 2 · aulas y oficinas / Aula de trabajo tiene dos puertas
+OK Aula de trabajo asiento elevado
+OK Nivel 3 · laboratorios y terraza / Laboratorio A tiene dos puertas
+OK Laboratorio A asiento elevado
+OK Nivel 3 · laboratorios y terraza / Laboratorio B tiene dos puertas
+OK Laboratorio B asiento elevado
+OK Nivel 3 · laboratorios y terraza / Aula de teoría tiene dos puertas
+OK Aula de teoría asiento elevado
+OK Nivel 3 · laboratorios y terraza / Aula de trabajo tiene dos puertas
+OK Aula de trabajo asiento elevado
+OK Puerta del auditorio centrada
+OK Foco alineado 173
+OK Apagado de luz 173
+OK Foco alineado 202
+OK Apagado de luz 202
+OK Foco alineado 231
+OK Apagado de luz 231
+OK Foco alineado 260
+OK Apagado de luz 260
+OK Foco alineado 289
+OK Apagado de luz 289
+OK Foco alineado 318
+OK Apagado de luz 318
+OK Foco alineado 347
+OK Apagado de luz 347
+OK Foco alineado 376
+OK Apagado de luz 376
+OK Foco alineado 405
+OK Apagado de luz 405
+OK Foco alineado 434
+OK Apagado de luz 434
+OK Foco alineado 463
+OK Apagado de luz 463
+OK Foco alineado 492
+OK Apagado de luz 492
+OK Foco alineado 521
+OK Apagado de luz 521
+OK Foco alineado 550
+OK Apagado de luz 550
+OK Foco alineado 579
+OK Apagado de luz 579
+OK Foco alineado 608
+OK Apagado de luz 608
+OK Foco alineado 637
+OK Apagado de luz 637
+OK Foco alineado 666
+OK Apagado de luz 666
+OK Foco alineado 695
+OK Apagado de luz 695
+OK Foco alineado 724
+OK Apagado de luz 724
+OK Foco alineado 753
+OK Apagado de luz 753
+OK Foco alineado 782
+OK Apagado de luz 782
+OK Foco alineado 811
+OK Apagado de luz 811
+OK Foco alineado 840
+OK Apagado de luz 840
+OK Foco alineado 869
+OK Apagado de luz 869
+OK Foco alineado 898
+OK Apagado de luz 898
+OK Foco alineado 927
+OK Apagado de luz 927
+OK Foco alineado 956
+OK Apagado de luz 956
+OK Foco alineado 985
+OK Apagado de luz 985
+OK Foco alineado 1014
+OK Apagado de luz 1014
+OK Foco alineado 1043
+OK Apagado de luz 1043
+OK Foco alineado 1072
+OK Apagado de luz 1072
+OK Foco alineado 1101
+OK Apagado de luz 1101
+OK Foco alineado 1130
+OK Apagado de luz 1130
+OK Foco alineado 1159
+OK Apagado de luz 1159
+OK Foco alineado 1188
+OK Apagado de luz 1188
+OK Foco alineado 1217
+OK Apagado de luz 1217
+OK Foco alineado 1246
+OK Apagado de luz 1246
+OK Foco alineado 1275
+OK Apagado de luz 1275
+OK Foco alineado 1304
+OK Apagado de luz 1304
+OK Foco alineado 1333
+OK Apagado de luz 1333
+OK Foco alineado 1362
+OK Apagado de luz 1362
+OK Foco alineado 1391
+OK Apagado de luz 1391
+OK Foco alineado 1420
+OK Apagado de luz 1420
+OK Foco alineado 1449
+OK Apagado de luz 1449
+OK Foco alineado 1478
+OK Apagado de luz 1478
+OK Foco alineado 1507
+OK Apagado de luz 1507
+OK Foco alineado 1536
+OK Apagado de luz 1536
+OK Foco alineado 1565
+OK Apagado de luz 1565
+OK Foco alineado 1594
+OK Apagado de luz 1594
+OK Foco alineado 1623
+OK Apagado de luz 1623
+OK Foco alineado 1652
+OK Apagado de luz 1652
+OK Foco alineado 1681
+OK Apagado de luz 1681
+OK Foco alineado 1710
+OK Apagado de luz 1710
+OK Foco alineado 1739
+OK Apagado de luz 1739
+OK Foco alineado 1768
+OK Apagado de luz 1768
+OK Foco alineado 1797
+OK Apagado de luz 1797
+OK Foco alineado 1826
+OK Apagado de luz 1826
+OK Foco alineado 1855
+OK Apagado de luz 1855
+OK Foco alineado 1884
+OK Apagado de luz 1884
+OK Foco alineado 1913
+OK Apagado de luz 1913
+OK Foco alineado 1942
+OK Apagado de luz 1942
+OK Foco alineado 1971
+OK Apagado de luz 1971
+OK Foco alineado 2000
+OK Apagado de luz 2000
+OK Foco alineado 2029
+OK Apagado de luz 2029
+OK Foco alineado 2058
+OK Apagado de luz 2058
+OK Foco alineado 2087
+OK Apagado de luz 2087
+OK Foco alineado 2116
+OK Apagado de luz 2116
+OK Foco alineado 2145
+OK Apagado de luz 2145
+OK Foco alineado 2174
+OK Apagado de luz 2174
+OK Foco alineado 2203
+OK Apagado de luz 2203
+OK Foco alineado 2232
+OK Apagado de luz 2232
+OK Puerta cerrada bloquea: Puerta 01 · Oficinas junto al ingreso
+OK Puerta cerrada bloquea: Puerta 02 · Laboratorio A
+OK Puerta cerrada bloquea: Puerta 03 · Laboratorio A
+OK Puerta cerrada bloquea: Puerta 04 · Laboratorio B
+OK Puerta cerrada bloquea: Puerta 05 · Laboratorio B
+OK Puerta cerrada bloquea: Puerta 06 · Aula con desnivel
+OK Puerta cerrada bloquea: Puerta 07 · Aula con desnivel
+OK Puerta cerrada bloquea: Puerta 08 · Aula normal
+OK Puerta cerrada bloquea: Puerta 09 · Aula normal
+OK Puerta cerrada bloquea: Puerta 10 · Sala de lectura y oficinas
+OK Puerta cerrada bloquea: Puerta 11 · Laboratorio A
+OK Puerta cerrada bloquea: Puerta 12 · Laboratorio A
+OK Puerta cerrada bloquea: Puerta 13 · Laboratorio B
+OK Puerta cerrada bloquea: Puerta 14 · Laboratorio B
+OK Puerta cerrada bloquea: Puerta 15 · Aula de teoría
+OK Puerta cerrada bloquea: Puerta 16 · Aula de teoría
+OK Puerta cerrada bloquea: Puerta 17 · Aula de trabajo
+OK Puerta cerrada bloquea: Puerta 18 · Aula de trabajo
+OK Puerta cerrada bloquea: Puerta 19 · Sala de estudio
+OK Puerta cerrada bloquea: Puerta 20 · Laboratorio A
+OK Puerta cerrada bloquea: Puerta 21 · Laboratorio A
+OK Puerta cerrada bloquea: Puerta 22 · Laboratorio B
+OK Puerta cerrada bloquea: Puerta 23 · Laboratorio B
+OK Puerta cerrada bloquea: Puerta 24 · Aula de teoría
+OK Puerta cerrada bloquea: Puerta 25 · Aula de teoría
+OK Puerta cerrada bloquea: Puerta 26 · Aula de trabajo
+OK Puerta cerrada bloquea: Puerta 27 · Aula de trabajo
+OK Puerta cerrada bloquea: Puerta 28 · UPS grande
+OK Puerta cerrada bloquea: Puerta 29 · Gran auditorio - teatro universitario
+OK Puerta cerrada bloquea: Puerta 30 · Baños
+OK Puerta cerrada bloquea: Puerta 31 · Almacén
+OK Puerta cerrada bloquea: Puerta 32 · Baños
+OK Puerta cerrada bloquea: Puerta 33 · Sala de reuniones
+OK Puerta cerrada bloquea: Puerta 34 · Oficinas académicas
+OK Puerta cerrada bloquea: Puerta 35 · Baños
+OK Puerta cerrada bloquea: Puerta 36 · Sala de reuniones
+OK Puerta cerrada bloquea: Puerta 37 · oficina bajo escalera
+OK Cruzar Puerta 02 · Laboratorio A piso 1
+OK Cruzar Puerta 03 · Laboratorio A piso 1
+OK Cruzar Puerta 04 · Laboratorio B piso 1
+OK Cruzar Puerta 05 · Laboratorio B piso 1
+OK Cruzar Puerta 06 · Aula con desnivel piso 1
+OK Cruzar Puerta 07 · Aula con desnivel piso 1
+OK Cruzar Puerta 08 · Aula normal piso 1
+OK Cruzar Puerta 09 · Aula normal piso 1
+OK Cruzar Puerta 11 · Laboratorio A piso 2
+OK Cruzar Puerta 12 · Laboratorio A piso 2
+OK Cruzar Puerta 13 · Laboratorio B piso 2
+OK Cruzar Puerta 14 · Laboratorio B piso 2
+OK Cruzar Puerta 15 · Aula de teoría piso 2
+OK Cruzar Puerta 16 · Aula de teoría piso 2
+OK Cruzar Puerta 17 · Aula de trabajo piso 2
+OK Cruzar Puerta 18 · Aula de trabajo piso 2
+OK Cruzar Puerta 20 · Laboratorio A piso 3
+OK Cruzar Puerta 21 · Laboratorio A piso 3
+OK Cruzar Puerta 22 · Laboratorio B piso 3
+OK Cruzar Puerta 23 · Laboratorio B piso 3
+OK Cruzar Puerta 24 · Aula de teoría piso 3
+OK Cruzar Puerta 25 · Aula de teoría piso 3
+OK Cruzar Puerta 26 · Aula de trabajo piso 3
+OK Cruzar Puerta 27 · Aula de trabajo piso 3
+OK Subir escalera 1 desde piso 1
+OK Bajar escalera 1 al piso 1
+OK Subir escalera 1 desde piso 2
+OK Bajar escalera 1 al piso 2
+OK Subir escalera 2 desde piso 1
+OK Bajar escalera 2 al piso 1
+OK Subir escalera 2 desde piso 2
+OK Bajar escalera 2 al piso 2
+OK Entrada a escalera principal
+OK Rodear patio
+OK Auditorio: puerta centrada y escenario
+OK Rampa zigzag piso 1
+OK Rampa zigzag piso 2

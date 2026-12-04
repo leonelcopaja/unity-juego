@@ -1,0 +1,22 @@
+OK Personaje sube escalera 1, pisos 1 a 2
+OK Personaje baja escalera 1, pisos 2 a 1
+OK Personaje sube escalera 1, pisos 2 a 3
+OK Personaje baja escalera 1, pisos 3 a 2
+OK Personaje sube escalera 2, pisos 1 a 2
+OK Personaje baja escalera 2, pisos 2 a 1
+OK Personaje sube escalera 2, pisos 2 a 3
+OK Personaje baja escalera 2, pisos 3 a 2
+OK Entrada principal a escalera A
+OK Corredores alrededor del patio
+OK Laboratorio -0.95: puerta y pasillo -1.5
+OK Laboratorio -0.95: puerta y pasillo 1.5
+OK Laboratorio -8: puerta y pasillo -1.5
+OK Laboratorio -8: puerta y pasillo 1.5
+OK Aula normal: entrada y pasillo entre carpetas
+OK Aula con desnivel: entrada y gradas
+OK Auditorio: acceso y pasillo lateral
+OK Oficina bajo la escalera: puerta
+OK Rampa: conexión al piso 2
+OK Rampa: conexión al piso 3
+OK Rampa exterior: subida del piso 1 al 2
+OK Rampa exterior: subida del piso 2 al 3

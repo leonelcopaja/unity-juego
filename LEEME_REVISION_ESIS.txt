@@ -1,0 +1,38 @@
+REVISIÓN DEL PABELLÓN ESIS — 3 de diciembre de 2026
+
+Proyecto: My_project_1_ESIS.
+Mapa guardado: Assets/Scenes/SampleScene.unity.
+Para verlo: abre esa escena y pulsa Play. WASD mueve, el ratón gira,
+Shift corre, F alterna la linterna y Esc libera el cursor.
+
+CAMBIOS
+La entrada tiene doble altura: se retiró la losa del segundo piso en
+esa zona y se dejó un balcón con barandillas. El tercer piso conserva
+su suelo; este vacío es distinto del patio central abierto al cielo.
+
+La rampa exterior en zigzag permite subir desde la explanada y entrar
+al edificio por los pisos 2 y 3. Su abertura al interior del piso 1
+está cerrada. Se aumentó la altura libre de la última viga de la rampa.
+
+Ambas escaleras interiores conectan los tres pisos junto a ventanales.
+Tienen muro central, paredes laterales, descansos y pasamanos tubulares
+según las fotos nuevas. Solo la escalera principal tiene oficina debajo.
+
+Se cerraron separaciones entre aulas, laboratorios, muros y fachadas,
+y entre paredes y losas. Los pasillos incluyen ventanas altas, bancos
+con marco ocre, columnas, vigas y acabado de losetas.
+
+La escena y el prefab Assets/Map/Pabellon/PabellonESIS.prefab contienen
+los objetos guardados y editables. El menú principal se conservó.
+Las proporciones se estimaron a partir de fotografías y croquis;
+no se dispone de medidas arquitectónicas exactas.
+
+COMPROBACIONES
+ESIS_recorridos_personaje.txt: recorridos con el controlador del jugador.
+ESIS_revision_validacion.txt: peldaños, altura libre, patio y mobiliario.
+ESIS_validacion_fotografias.txt: doble altura, accesos y uniones.
+Vistas_revision: capturas reales del modelo generado dentro de Unity.
+
+RESPALDOS
+Respaldo_antes_interiores: escena y prefab anteriores a la revisión interior.
+Respaldo_antes_fotografias: escena y prefab anteriores a las fotos nuevas.

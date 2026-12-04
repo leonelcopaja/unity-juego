@@ -1,0 +1,10 @@
+OK Escalera 1 piso 1: peldaños, conexión y altura libre
+OK Escalera 1 piso 2: peldaños, conexión y altura libre
+OK Escalera 2 piso 1: peldaños, conexión y altura libre
+OK Escalera 2 piso 2: peldaños, conexión y altura libre
+OK Patio abierto hasta el cielo
+OK Laboratorio A: 26 puestos orientados a +X
+OK Laboratorio B: 26 puestos orientados a +X
+OK Aula con desnivel: 26 puestos orientados a +X
+OK Aula normal: 26 puestos orientados a +X
+OK Una sola oficina bajo escalera A en primer piso

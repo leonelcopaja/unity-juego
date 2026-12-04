@@ -1,0 +1,13 @@
+OK Ingreso de doble altura: el techo está sobre el segundo piso
+OK Vacío del balcón: no hay losa intermedia
+OK Rampa sin acceso interior en primer piso
+OK Acceso desde rampa abierto en piso 2
+OK Acceso desde rampa abierto en piso 3
+OK Unión entre laboratorios piso 1
+OK Unión entre aulas piso 1
+OK Unión entre laboratorios piso 2
+OK Unión entre aulas piso 2
+OK Unión entre laboratorios piso 3
+OK Unión entre aulas piso 3
+OK El patio conserva su apertura al cielo
+OK Colisiones con dimensiones positivas

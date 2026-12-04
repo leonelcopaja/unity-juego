@@ -1,0 +1,4 @@
+OK Apertura animada en Play
+OK Cierre animado en Play
+OK Parpadeos reales registrados: 24
+OK Emisión visible sincronizada con la luz

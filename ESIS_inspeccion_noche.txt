@@ -1,0 +1,141 @@
+Scene=Assets/Scenes/SampleScene.unity
+Playing=True
+Viga sobre balcón LOCAL=(14.65, 7.50, -4.20) WORLD=(20.22, 7.50, -5.04) SCALE=(6.40, 0.40, 0.35)
+Frente blanco de balcón LOCAL=(14.63, 3.64, -6.83) WORLD=(20.18, 3.64, -8.20) SCALE=(6.05, 0.50, 0.18)
+Balcón del segundo piso sobre ingreso LOCAL=(0.00, 0.00, 0.00) WORLD=(0.00, 0.00, 0.00) SCALE=(1.00, 1.00, 1.00)
+Frente blanco de balcón LOCAL=(11.60, 3.64, -5.60) WORLD=(16.01, 3.64, -6.72) SCALE=(0.18, 0.50, 2.80)
+Frente blanco de balcón LOCAL=(17.65, 3.64, -9.08) WORLD=(24.36, 3.64, -10.89) SCALE=(0.18, 0.50, 9.75)
+LIGHT Emisión desde foco 8 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 48 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Escalera 2 - interior junto al ventanal type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 67 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 53 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Baños type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 49 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Sala de estudio type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 62 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 11 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Sala de reuniones type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 24 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 47 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Sala de lectura y oficinas type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Escalera 1 - interior junto al ventanal type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 25 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 23 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 19 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Almacén type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 37 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 51 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 40 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 7 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 41 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 29 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 68 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 34 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 10 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 43 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 30 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 57 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 36 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 60 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 18 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 56 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 5 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 33 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 15 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz nocturna ambiental parent=Pabellón ESIS · escenario de juego type=Directional intensity=1.28 mode=Realtime
+LIGHT Emisión desde foco 61 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 44 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 16 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 22 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Baños type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 27 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 63 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 71 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Linterna del jugador parent=Main Camera type=Spot intensity=4.6 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 26 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 32 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 59 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 3 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 45 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Sala de reuniones type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Escalera 2 - interior junto al ventanal type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 17 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 70 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 2 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 64 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 4 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 46 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 42 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 20 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 52 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 55 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 21 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 58 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 65 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 66 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 1 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 54 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Escalera 2 - interior junto al ventanal type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 28 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Oficinas junto al ingreso type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Gran auditorio - teatro universitario type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Escalera 1 - interior junto al ventanal type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz lunar parent=Ampliación y terror - diciembre 2026 type=Directional intensity=0.12 mode=Realtime
+LIGHT Emisión desde foco 31 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 0 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 38 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Oficinas académicas type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 39 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 69 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 13 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 12 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Escalera 1 - interior junto al ventanal type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de galería parent=Pabellón ESIS · escenario de juego type=Spot intensity=2.4 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 50 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Baños type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 14 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Luz de ambiente parent=Estructura y corredores type=Spot intensity=2.4 mode=Realtime
+LIGHT Emisión desde foco 9 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 6 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime
+LIGHT Emisión desde foco 35 parent=Ampliación y terror - diciembre 2026 type=Spot intensity=4.2 mode=Realtime

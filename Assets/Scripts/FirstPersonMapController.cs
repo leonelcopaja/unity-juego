@@ -16,6 +16,8 @@ public class FirstPersonMapController : MonoBehaviour
     private float pitch;
     private bool cursorCaptured = true;
     private ESISDoor focusedDoor;
+    private ESISLightSwitch focusedSwitch;
+    private bool interactHeld;
 
     private void Awake()
     {
@@ -46,12 +48,26 @@ public class FirstPersonMapController : MonoBehaviour
         if (cursorCaptured)
             Look(mouse);
 
-        focusedDoor=null;
-        if(cursorCaptured && viewCamera!=null && Physics.Raycast(viewCamera.transform.position,viewCamera.transform.forward,out var hit,2.8f,~0,QueryTriggerInteraction.Ignore))
-            focusedDoor=hit.collider.GetComponentInParent<ESISDoor>();
-        if(focusedDoor!=null && keyboard.eKey.wasPressedThisFrame)focusedDoor.Toggle(transform.position);
+        FindInteraction();
+        bool pressed=keyboard.eKey.isPressed;
+        if(cursorCaptured&&pressed&&!interactHeld)TryInteract();
+        interactHeld=pressed;
+        if(cursorCaptured)Move(keyboard);
+    }
 
-        Move(keyboard);
+    private void FindInteraction()
+    {
+        focusedDoor=null;focusedSwitch=null;
+        if(!cursorCaptured||viewCamera==null)return;
+        if(Physics.Raycast(viewCamera.transform.position,viewCamera.transform.forward,out var hit,3.25f,~0,QueryTriggerInteraction.Ignore))
+        {focusedDoor=hit.collider.GetComponentInParent<ESISDoor>();focusedSwitch=hit.collider.GetComponentInParent<ESISLightSwitch>();}
+    }
+    public bool TryInteract()
+    {
+        FindInteraction();
+        if(focusedSwitch!=null){focusedSwitch.Toggle();return true;}
+        if(focusedDoor!=null){focusedDoor.Toggle(transform.position);return true;}
+        return false;
     }
 
     private void Look(Mouse mouse)
@@ -102,8 +118,9 @@ public class FirstPersonMapController : MonoBehaviour
         };
 
         style.fontSize=Mathf.Clamp(Mathf.RoundToInt(Screen.width/85f),11,16);
-        GUI.Box(new Rect(18, 18, Mathf.Min(770,Screen.width-36), 38), "WASD MOVER · MOUSE MIRAR · SHIFT CORRER · E PUERTAS · F LINTERNA · ESC CURSOR", style);
-        if(focusedDoor!=null){style.alignment=TextAnchor.MiddleCenter;GUI.Box(new Rect(Screen.width/2-220,Screen.height-100,440,40),focusedDoor.Prompt,style);}
+        GUI.Box(new Rect(18, 18, Mathf.Min(800,Screen.width-36), 38), "WASD MOVER · MOUSE MIRAR · SHIFT CORRER · E INTERACTUAR · F LINTERNA · ESC CURSOR", style);
+        string hint=focusedSwitch!=null?focusedSwitch.Prompt:focusedDoor!=null?focusedDoor.Prompt:null;
+        if(hint!=null){style.alignment=TextAnchor.MiddleCenter;GUI.Box(new Rect(Screen.width/2-240,Screen.height-100,480,40),hint,style);}
 
         if (cursorCaptured)
         {

@@ -169,6 +169,14 @@ OK Foco alineado 2203
 OK Apagado de luz 2203
 OK Foco alineado 2232
 OK Apagado de luz 2232
+OK Foco alineado 0
+OK Apagado de luz 0
+OK Foco alineado 0
+OK Apagado de luz 0
+OK Foco alineado 0
+OK Apagado de luz 0
+OK Foco alineado 0
+OK Apagado de luz 0
 OK Puerta cerrada bloquea: Puerta 01 · Oficinas junto al ingreso
 OK Puerta cerrada bloquea: Puerta 02 · Laboratorio A
 OK Puerta cerrada bloquea: Puerta 03 · Laboratorio A

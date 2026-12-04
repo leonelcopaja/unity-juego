@@ -1,0 +1,86 @@
+OK Sin luces direccionales de sol
+OK Suelo extendido hasta el frente del balcón
+OK Doble altura conservada delante del balcón
+OK Doce proyectores en aulas y laboratorios
+OK Todos los focos tienen interruptor
+OK Sin parpadeos automáticos
+OK Interruptor · luces de Oficinas junto al ingreso: apagar
+OK Interruptor · luces de Oficinas junto al ingreso: encender
+OK Interruptor · luces de Baños: apagar
+OK Interruptor · luces de Baños: encender
+OK Interruptor · luces de Almacén: apagar
+OK Interruptor · luces de Almacén: encender
+OK Interruptor · luces de Gran auditorio - teatro universitario: apagar
+OK Interruptor · luces de Gran auditorio - teatro universitario: encender
+OK Interruptor · luces de Laboratorio A: apagar
+OK Interruptor · luces de Laboratorio A: encender
+OK Interruptor · luces de Laboratorio A: apagar
+OK Interruptor · luces de Laboratorio A: encender
+OK Interruptor · luces de Laboratorio B: apagar
+OK Interruptor · luces de Laboratorio B: encender
+OK Interruptor · luces de Laboratorio B: apagar
+OK Interruptor · luces de Laboratorio B: encender
+OK Interruptor · luces de Aula con desnivel: apagar
+OK Interruptor · luces de Aula con desnivel: encender
+OK Interruptor · luces de Aula con desnivel: apagar
+OK Interruptor · luces de Aula con desnivel: encender
+OK Interruptor · luces de Aula normal: apagar
+OK Interruptor · luces de Aula normal: encender
+OK Interruptor · luces de Aula normal: apagar
+OK Interruptor · luces de Aula normal: encender
+OK Interruptor · luces de UPS grande: apagar
+OK Interruptor · luces de UPS grande: encender
+OK Interruptor · pasillos · piso 1: apagar
+OK Interruptor · pasillos · piso 1: encender
+OK Interruptor · luces de Baños: apagar
+OK Interruptor · luces de Baños: encender
+OK Interruptor · luces de Sala de lectura y oficinas: apagar
+OK Interruptor · luces de Sala de lectura y oficinas: encender
+OK Interruptor · luces de Sala de reuniones: apagar
+OK Interruptor · luces de Sala de reuniones: encender
+OK Interruptor · luces de Oficinas académicas: apagar
+OK Interruptor · luces de Oficinas académicas: encender
+OK Interruptor · luces de Laboratorio A: apagar
+OK Interruptor · luces de Laboratorio A: encender
+OK Interruptor · luces de Laboratorio A: apagar
+OK Interruptor · luces de Laboratorio A: encender
+OK Interruptor · luces de Laboratorio B: apagar
+OK Interruptor · luces de Laboratorio B: encender
+OK Interruptor · luces de Laboratorio B: apagar
+OK Interruptor · luces de Laboratorio B: encender
+OK Interruptor · luces de Aula de teoría: apagar
+OK Interruptor · luces de Aula de teoría: encender
+OK Interruptor · luces de Aula de teoría: apagar
+OK Interruptor · luces de Aula de teoría: encender
+OK Interruptor · luces de Aula de trabajo: apagar
+OK Interruptor · luces de Aula de trabajo: encender
+OK Interruptor · luces de Aula de trabajo: apagar
+OK Interruptor · luces de Aula de trabajo: encender
+OK Interruptor · pasillos · piso 2: apagar
+OK Interruptor · pasillos · piso 2: encender
+OK Interruptor · luces de Baños: apagar
+OK Interruptor · luces de Baños: encender
+OK Interruptor · luces de Sala de estudio: apagar
+OK Interruptor · luces de Sala de estudio: encender
+OK Interruptor · luces de Sala de reuniones: apagar
+OK Interruptor · luces de Sala de reuniones: encender
+OK Interruptor · luces de Laboratorio A: apagar
+OK Interruptor · luces de Laboratorio A: encender
+OK Interruptor · luces de Laboratorio A: apagar
+OK Interruptor · luces de Laboratorio A: encender
+OK Interruptor · luces de Laboratorio B: apagar
+OK Interruptor · luces de Laboratorio B: encender
+OK Interruptor · luces de Laboratorio B: apagar
+OK Interruptor · luces de Laboratorio B: encender
+OK Interruptor · luces de Aula de teoría: apagar
+OK Interruptor · luces de Aula de teoría: encender
+OK Interruptor · luces de Aula de teoría: apagar
+OK Interruptor · luces de Aula de teoría: encender
+OK Interruptor · luces de Aula de trabajo: apagar
+OK Interruptor · luces de Aula de trabajo: encender
+OK Interruptor · luces de Aula de trabajo: apagar
+OK Interruptor · luces de Aula de trabajo: encender
+OK Interruptor · pasillos · piso 3: apagar
+OK Interruptor · pasillos · piso 3: encender
+OK Interruptor · alumbrado exterior: apagar
+OK Interruptor · alumbrado exterior: encender

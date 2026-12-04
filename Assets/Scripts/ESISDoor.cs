@@ -26,10 +26,11 @@ public class ESISDoor : MonoBehaviour
         float next=Mathf.MoveTowards(angle,target,speed*seconds);
         Quaternion rotation=transform.rotation*Quaternion.Euler(0,next,0);
         Vector3 center=transform.position+rotation*new Vector3(width/2,height/2,0);
-        foreach(var c in Physics.OverlapBox(center,new Vector3(width/2+.03f,height/2,.09f),rotation,~0,QueryTriggerInteraction.Ignore))
+        // Opening swings away from the user. A blocked close reverses to avoid trapping them.
+        if(!IsOpen)foreach(var c in Physics.OverlapBox(center,new Vector3(width/2,height/2,.055f),rotation,~0,QueryTriggerInteraction.Ignore))
         {
             if(c.GetComponent<CharacterController>()==null)continue;
-            IsBlocked=true;return;
+            IsBlocked=true;IsOpen=true;target=angle<0?-105:105;return;
         }
         IsBlocked=false;angle=next;leaf.localRotation=Quaternion.Euler(0,angle,0);
     }

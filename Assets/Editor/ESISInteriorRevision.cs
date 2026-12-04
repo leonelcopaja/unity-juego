@@ -32,7 +32,7 @@ public static partial class ESISInteriorRevision
         if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) { EditorApplication.delayCall += ConsumeRequest; return; }
         string operation=File.ReadAllText("Temp/ESISInterior.request").Trim();
         File.Delete("Temp/ESISInterior.request");
-        try { if(operation=="horror") ExpandAndHaunt(); else if(operation=="finish_horror") PolishExpansion(); else if(operation=="check_horror") CheckHorror(); else if(operation=="photos") ApplyPhotoCorrections(); else if(operation=="polish") Polish(); else Apply(); } catch (Exception ex) { File.WriteAllText("ESIS_revision_error.txt",ex.ToString()); Debug.LogException(ex); }
+        try { if(operation=="night") RefineNight(); else if(operation=="check_night") ValidateNight(); else if(operation=="horror") ExpandAndHaunt(); else if(operation=="finish_horror") PolishExpansion(); else if(operation=="check_horror") CheckHorror(); else if(operation=="photos") ApplyPhotoCorrections(); else if(operation=="polish") Polish(); else Apply(); } catch (Exception ex) { File.WriteAllText("ESIS_revision_error.txt",ex.ToString()); Debug.LogException(ex); }
     }
 
     [MenuItem("ESIS Horror/Aplicar correccion de interiores y ventanales")]

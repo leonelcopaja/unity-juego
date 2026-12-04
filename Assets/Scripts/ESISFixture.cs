@@ -1,31 +1,21 @@
 using UnityEngine;
 
-// Light and visible fluorescent surface always switch together.
+// A luminaire is controlled only by its wall switches.
 public class ESISFixture : MonoBehaviour
 {
     public Light source;
     public Renderer emitter;
-    public bool flickers;
-    public int seed;
+    [HideInInspector] public bool flickers;
+    [HideInInspector] public int seed;
     public float brightness=3.2f;
     public Color emission=new Color(.45f,.62f,.52f);
     MaterialPropertyBlock block;
-    float nextEvent,burstEnd,nextPulse;
-    System.Random random;
-    bool lit=true;
-    void OnEnable(){random=new System.Random(seed);nextEvent=Time.time+4+(float)random.NextDouble()*13;SetLit(true);}
-    void Update()
-    {
-        if(!flickers)return;
-        float t=Time.time;
-        if(t>=nextEvent){burstEnd=t+.4f+(float)random.NextDouble()*.9f;nextEvent=t+8+(float)random.NextDouble()*18;nextPulse=t;}
-        if(t<burstEnd&&t>=nextPulse){SetLit(!lit);nextPulse=t+.06f+(float)random.NextDouble()*.15f;}
-        else if(t>=burstEnd&&!lit)SetLit(true);
-    }
+    [SerializeField] bool lit=true;
+    public bool IsLit=>lit;
+    void OnEnable(){SetLit(lit);}
     public void SetLit(bool value)
     {
         lit=value;if(source!=null){source.enabled=value;source.intensity=brightness;}
-        if(emitter!=null){if(block==null)block=new MaterialPropertyBlock();emitter.GetPropertyBlock(block);block.SetColor("_EmissionColor",value?emission:Color.black);emitter.SetPropertyBlock(block);}
+        if(emitter!=null){if(block==null)block=new MaterialPropertyBlock();emitter.GetPropertyBlock(block);block.SetColor("_EmissionColor",value?emission:Color.black);block.SetColor("_BaseColor",value?new Color(.92f,.97f,.94f):new Color(.035f,.04f,.04f));emitter.SetPropertyBlock(block);}
     }
-    void OnDisable(){SetLit(true);}
 }

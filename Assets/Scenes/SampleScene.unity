@@ -89334,6 +89334,11 @@ MonoBehaviour:
   - {fileID: 1496551239}
   - {fileID: 166183822}
   distanciaLlegada: 0.8
+  footstepRange: 3
+  footstepVolume: 0.27
+  patrolStepDistance: 0.8
+  chaseStepDistance: 1
+  captureDistance: 1.15
 --- !u!1 &624279705
 GameObject:
   m_ObjectHideFlags: 0
@@ -144011,6 +144016,12 @@ MonoBehaviour:
   runSpeed: 5.4
   mouseSensitivity: 0.075
   switchReach: 2.25
+  switchAimTolerance: 0.055
+  sprintDuration: 4
+  recoveryDuration: 12
+  recoveryDelay: 2
+  restartThreshold: 0.25
+  breathingVolume: 0.15
 --- !u!143 &982263220
 CharacterController:
   m_ObjectHideFlags: 0
@@ -227200,6 +227211,11 @@ MonoBehaviour:
   - {fileID: 396733675}
   - {fileID: 543815874}
   distanciaLlegada: 0.8
+  footstepRange: 3
+  footstepVolume: 0.27
+  patrolStepDistance: 0.8
+  chaseStepDistance: 1
+  captureDistance: 1.15
 --- !u!195 &1541563544
 NavMeshAgent:
   m_ObjectHideFlags: 0

@@ -11,13 +11,16 @@ public class ESISDoor : MonoBehaviour
     public bool IsOpen { get; private set; }
     public bool IsBlocked { get; private set; }
     float angle, target;
+    AudioSource audioSource;
+    AudioClip creak,closing;
+    void Awake(){audioSource=gameObject.AddComponent<AudioSource>();audioSource.spatialBlend=1;audioSource.minDistance=1;audioSource.maxDistance=13;audioSource.rolloffMode=AudioRolloffMode.Linear;audioSource.volume=.48f;creak=Resources.Load<AudioClip>("ESISAudio/door_creak");closing=Resources.Load<AudioClip>("ESISAudio/door_close");}
     public string Prompt => IsBlocked ? "Paso ocupado — aléjate de la puerta" : "E · " + (IsOpen ? "Cerrar " : "Abrir ") + roomName;
 
     public void Toggle(Vector3 playerPosition)
     {
         IsBlocked=false;
-        if(IsOpen){IsOpen=false;target=0;}
-        else {IsOpen=true;target=transform.InverseTransformPoint(playerPosition).z<0 ? -105f : 105f;}
+        if(IsOpen){IsOpen=false;target=0;if(closing!=null)audioSource.PlayOneShot(closing,.38f);}
+        else {IsOpen=true;target=transform.InverseTransformPoint(playerPosition).z<0 ? -105f : 105f;if(creak!=null)audioSource.PlayOneShot(creak,.38f);}
     }
     void Update(){Advance(Time.deltaTime);}
     public void Advance(float seconds)

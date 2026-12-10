@@ -15,12 +15,12 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.009, g: 0.016, b: 0.028, a: 1}
+  m_FogColor: {r: 0.002, g: 0.003, b: 0.006, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.009
+  m_FogDensity: 0.26
   m_LinearFogStart: 62
   m_LinearFogEnd: 150
-  m_AmbientSkyColor: {r: 0.27, g: 0.29, b: 0.33, a: 1}
+  m_AmbientSkyColor: {r: 0.055, g: 0.06, b: 0.075, a: 1}
   m_AmbientEquatorColor: {r: 0.55, g: 0.55, b: 0.52, a: 1}
   m_AmbientGroundColor: {r: 0.39, g: 0.36, b: 0.32, a: 1}
   m_AmbientIntensity: 1
@@ -35,7 +35,7 @@ RenderSettings:
   m_DefaultReflectionMode: 0
   m_DefaultReflectionResolution: 128
   m_ReflectionBounces: 1
-  m_ReflectionIntensity: 0.025
+  m_ReflectionIntensity: 0.01
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
   m_UseRadianceAmbientProbe: 0
@@ -483,7 +483,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3628771}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -610,7 +610,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4463069}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -2754,7 +2754,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 17617595}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.83, g: 0.83, b: 0.7, a: 1}
@@ -4378,7 +4378,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 27956443}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -6076,7 +6076,7 @@ MonoBehaviour:
   seed: 1014
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &43650761
 GameObject:
   m_ObjectHideFlags: 0
@@ -6478,7 +6478,7 @@ MonoBehaviour:
   seed: 434
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1001 &46428078
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8433,7 +8433,7 @@ MonoBehaviour:
   seed: 869
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &61556388
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -11779,7 +11779,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 86615611}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -12572,7 +12572,7 @@ MonoBehaviour:
   seed: 2174
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &90342812
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13427,7 +13427,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 94277353}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.83, g: 0.83, b: 0.7, a: 1}
@@ -18745,7 +18745,7 @@ MonoBehaviour:
   seed: 724
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &130713201
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18843,7 +18843,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 130967600}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -19376,7 +19376,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 131468032}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -22521,8 +22521,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &151628523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24575,7 +24575,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 163714543}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -24861,7 +24861,38 @@ MonoBehaviour:
   seed: 173
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
+--- !u!1 &166183821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 166183822}
+  m_Layer: 0
+  m_Name: "f_tu_terror-caminando \xB7 patrulla 3"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &166183822
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166183821}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8, y: 7.7, z: -6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &166618361
 GameObject:
   m_ObjectHideFlags: 0
@@ -26790,8 +26821,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &181226105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28708,7 +28739,7 @@ MonoBehaviour:
   seed: 2232
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &202365438
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28820,8 +28851,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &202870496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30200,7 +30231,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 213657822}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -34198,7 +34229,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 244064899}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -34717,7 +34748,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 248601953}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -36389,7 +36420,7 @@ MonoBehaviour:
   seed: 1043
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &257777615
 GameObject:
   m_ObjectHideFlags: 0
@@ -37822,7 +37853,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 267062837}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -38165,8 +38196,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &268280346
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38995,7 +39026,7 @@ MonoBehaviour:
   seed: 463
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1001 &279886306
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41173,7 +41204,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 292912312}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -44412,8 +44443,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &311182421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46294,7 +46325,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 324555584}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -46822,7 +46853,7 @@ MonoBehaviour:
   seed: 231
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &330912045
 GameObject:
   m_ObjectHideFlags: 0
@@ -47249,7 +47280,7 @@ MonoBehaviour:
   seed: 2087
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &333860710
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -47416,7 +47447,7 @@ MonoBehaviour:
   seed: 1797
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &335739482
 GameObject:
   m_ObjectHideFlags: 0
@@ -51050,7 +51081,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 360761343}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -51797,7 +51828,7 @@ MonoBehaviour:
   seed: 0
   brightness: 6
   emission: {r: 0.45, g: 0.62, b: 0.52, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &365137304
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -52391,8 +52422,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &369915571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52464,8 +52495,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &370129407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55359,6 +55390,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 396345356}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &396733674
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 396733675}
+  m_Layer: 0
+  m_Name: "h_tu_terror-caminando \xB7 patrulla 1"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &396733675
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396733674}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 22, y: 0, z: -11}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &396867893
 GameObject:
   m_ObjectHideFlags: 0
@@ -56070,7 +56132,7 @@ Transform:
   m_GameObject: {fileID: 400456003}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: -22.721, y: 5.1499996, z: -1.13}
+  m_LocalPosition: {x: -22.291, y: 5.1499996, z: -1.23}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -56097,8 +56159,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &400456006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56357,7 +56419,7 @@ MonoBehaviour:
   seed: 1971
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &401811464
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -56524,7 +56586,7 @@ MonoBehaviour:
   seed: 1884
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &401921631
 GameObject:
   m_ObjectHideFlags: 0
@@ -61228,7 +61290,7 @@ Transform:
   m_GameObject: {fileID: 432954572}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: -22.721, y: 9, z: -1.13}
+  m_LocalPosition: {x: -22.291, y: 9, z: -1.23}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -61255,8 +61317,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &432954575
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62635,7 +62697,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 441222149}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -65701,7 +65763,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 464099575}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -66790,7 +66852,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 474455816}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -69927,7 +69989,7 @@ MonoBehaviour:
   seed: 1420
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &490740498
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -70025,7 +70087,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 491414749}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -73899,7 +73961,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 517249354}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -76681,7 +76743,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 533350079}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -78336,7 +78398,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 542143836}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -78647,6 +78709,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 543611185}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &543815873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 543815874}
+  m_Layer: 0
+  m_Name: "h_tu_terror-caminando \xB7 patrulla 2"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &543815874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543815873}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &544857844
 GameObject:
   m_ObjectHideFlags: 0
@@ -79377,7 +79470,7 @@ MonoBehaviour:
   seed: 0
   brightness: 6
   emission: {r: 0.45, g: 0.62, b: 0.52, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &548721813
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -81916,8 +82009,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &568282878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82606,7 +82699,7 @@ MonoBehaviour:
   seed: 376
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &573569114
 GameObject:
   m_ObjectHideFlags: 0
@@ -83827,7 +83920,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 580257905}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -84216,7 +84309,7 @@ MonoBehaviour:
   seed: 0
   brightness: 6
   emission: {r: 0.45, g: 0.62, b: 0.52, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &583079431
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -86304,7 +86397,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 597520999}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -87850,7 +87943,7 @@ MonoBehaviour:
   seed: 1275
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1001 &606617069
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89235,9 +89328,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2d45f1dbff392d43a0c0200b4f229b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatrullaNavMesh
+  territory: 1
   puntosPatrulla:
-  - {fileID: 1928037815}
-  - {fileID: 1699777342}
+  - {fileID: 1605654747}
+  - {fileID: 1496551239}
+  - {fileID: 166183822}
   distanciaLlegada: 0.8
 --- !u!1 &624279705
 GameObject:
@@ -91327,8 +91422,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &637973776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91488,7 +91583,7 @@ MonoBehaviour:
   seed: 840
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &638262085
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -91586,7 +91681,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 639223334}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -93045,7 +93140,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 645995718}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -95898,7 +95993,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 665907665}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -97096,7 +97191,7 @@ MonoBehaviour:
   seed: 289
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &677053078
 GameObject:
   m_ObjectHideFlags: 0
@@ -99646,7 +99741,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 693244949}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -100389,7 +100484,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 698215958}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -101637,7 +101732,7 @@ MonoBehaviour:
   seed: 492
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &702999822
 GameObject:
   m_ObjectHideFlags: 0
@@ -103685,7 +103780,7 @@ MonoBehaviour:
   seed: 1710
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1001 &718444848
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -104048,7 +104143,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 720033968}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -105741,8 +105836,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &730295461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106596,8 +106691,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &734208123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106709,7 +106804,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 735237322}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -107085,7 +107180,7 @@ MonoBehaviour:
   seed: 1130
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &736595227
 GameObject:
   m_ObjectHideFlags: 0
@@ -108635,7 +108730,7 @@ MonoBehaviour:
   seed: 956
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &746556064
 GameObject:
   m_ObjectHideFlags: 0
@@ -110940,7 +111035,7 @@ MonoBehaviour:
   seed: 666
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &764248264
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -111240,7 +111335,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 765238737}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -113441,7 +113536,7 @@ MonoBehaviour:
   seed: 1449
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &786213952
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -115307,7 +115402,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 795655699}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -117316,7 +117411,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 807256442}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -122548,8 +122643,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &839343436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123321,8 +123416,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &842500214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123866,7 +123961,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 844134039}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -128031,7 +128126,7 @@ MonoBehaviour:
   seed: 1391
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &873450356
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -129086,7 +129181,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 881195036}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -130233,7 +130328,7 @@ MonoBehaviour:
   seed: 753
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &887231838
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -137455,7 +137550,7 @@ MonoBehaviour:
   seed: 1217
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &942453695
 GameObject:
   m_ObjectHideFlags: 0
@@ -137608,7 +137703,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 942512708}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -137894,7 +137989,7 @@ MonoBehaviour:
   seed: 1942
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &943858031
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -138082,7 +138177,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 943929451}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -140689,8 +140784,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &959108540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141582,7 +141677,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 964944976}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -142891,8 +142986,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &974795256
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143353,7 +143448,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 978505956}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -143492,7 +143587,7 @@ MonoBehaviour:
   seed: 2058
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &978649892
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -143915,6 +144010,7 @@ MonoBehaviour:
   walkSpeed: 3.6
   runSpeed: 5.4
   mouseSensitivity: 0.075
+  switchReach: 2.25
 --- !u!143 &982263220
 CharacterController:
   m_ObjectHideFlags: 0
@@ -144070,7 +144166,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 983559197}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -145863,8 +145959,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &994844589
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145934,7 +146030,7 @@ MonoBehaviour:
   seed: 1594
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &994870112
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -146666,7 +146762,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1000703121}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -146805,7 +146901,7 @@ MonoBehaviour:
   seed: 521
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1000897922
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -146907,10 +147003,10 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 1, g: 0.92, b: 0.8, a: 1}
-  m_Intensity: 3.6
-  m_Range: 15
-  m_SpotAngle: 64
-  m_InnerSpotAngle: 30
+  m_Intensity: 3.5
+  m_Range: 13
+  m_SpotAngle: 54
+  m_InnerSpotAngle: 27
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
@@ -147948,7 +148044,7 @@ MonoBehaviour:
   seed: 579
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1006753903
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -149187,7 +149283,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1016400522}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -151235,7 +151331,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1031550974}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -152034,7 +152130,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1038680848}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -156519,7 +156615,7 @@ MonoBehaviour:
   seed: 1188
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1072730406
 GameObject:
   m_ObjectHideFlags: 0
@@ -158975,7 +159071,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1095890940}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.83, g: 0.83, b: 0.7, a: 1}
@@ -159357,7 +159453,7 @@ MonoBehaviour:
   seed: 1565
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1098903908
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -162138,7 +162234,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1114936272}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -165587,7 +165683,7 @@ MonoBehaviour:
   seed: 2145
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1139136632
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -174384,7 +174480,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1198522393}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -175499,8 +175595,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1211346604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176145,8 +176241,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1215058860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176834,7 +176930,7 @@ MonoBehaviour:
   seed: 1913
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1222475184
 GameObject:
   m_ObjectHideFlags: 0
@@ -177069,8 +177165,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1223945622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177636,7 +177732,7 @@ MonoBehaviour:
   seed: 1507
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1231200159
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -182631,7 +182727,7 @@ MonoBehaviour:
   seed: 1652
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1260847492
 GameObject:
   m_ObjectHideFlags: 0
@@ -185083,7 +185179,7 @@ MonoBehaviour:
   seed: 1072
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1274215979
 GameObject:
   m_ObjectHideFlags: 0
@@ -188464,7 +188560,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1296515920}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -188947,8 +189043,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1298520144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190863,7 +190959,7 @@ MonoBehaviour:
   seed: 1333
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1312851827
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -193349,7 +193445,7 @@ MonoBehaviour:
   seed: 1246
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1330811328
 GameObject:
   m_ObjectHideFlags: 0
@@ -193712,7 +193808,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1333974265}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -196221,7 +196317,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1349558763}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -196710,7 +196806,7 @@ MonoBehaviour:
   seed: 1739
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1354352774
 GameObject:
   m_ObjectHideFlags: 0
@@ -197891,7 +197987,7 @@ MonoBehaviour:
   seed: 782
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1360260755
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -198001,7 +198097,7 @@ MonoBehaviour:
   seed: 811
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1360476436
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -200127,7 +200223,7 @@ MonoBehaviour:
   seed: 1362
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1375438613
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -200294,7 +200390,7 @@ MonoBehaviour:
   seed: 985
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1001 &1377596161
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -200827,8 +200923,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1379274356
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201843,7 +201939,7 @@ MonoBehaviour:
   seed: 1681
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1001 &1389187625
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -202482,7 +202578,7 @@ MonoBehaviour:
   seed: 1304
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1391322817
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -207355,7 +207451,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1424912073}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -208833,7 +208929,7 @@ MonoBehaviour:
   seed: 1855
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1001 &1435951726
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -210992,7 +211088,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1448044960}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -212773,7 +212869,7 @@ MonoBehaviour:
   seed: 695
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1459254165
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -215231,7 +215327,7 @@ MonoBehaviour:
   seed: 1623
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1473874176
 GameObject:
   m_ObjectHideFlags: 0
@@ -216989,7 +217085,7 @@ MonoBehaviour:
   seed: 202
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1484924658
 GameObject:
   m_ObjectHideFlags: 0
@@ -218495,6 +218591,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1496513424}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1496551238
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1496551239}
+  m_Layer: 0
+  m_Name: "f_tu_terror-caminando \xB7 patrulla 2"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1496551239
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496551238}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -12, y: 3.85, z: -6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1497153726
 GameObject:
   m_ObjectHideFlags: 0
@@ -219658,7 +219785,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1503420456}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -221403,7 +221530,7 @@ MonoBehaviour:
   seed: 608
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1514546272
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -225603,7 +225730,7 @@ MonoBehaviour:
   seed: 0
   brightness: 6
   emission: {r: 0.45, g: 0.62, b: 0.52, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1533374060
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -227068,9 +227195,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2d45f1dbff392d43a0c0200b4f229b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatrullaNavMesh
+  territory: 0
   puntosPatrulla:
-  - {fileID: 877119116}
-  - {fileID: 1699777342}
+  - {fileID: 396733675}
+  - {fileID: 543815874}
   distanciaLlegada: 0.8
 --- !u!195 &1541563544
 NavMeshAgent:
@@ -227225,7 +227353,7 @@ MonoBehaviour:
   seed: 1159
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1542267258
 GameObject:
   m_ObjectHideFlags: 0
@@ -227490,7 +227618,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1543822474}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -229643,7 +229771,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1555803052}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -229783,15 +229911,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2f9357bd530df51458ab9d7fafdaf242, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.05
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2f9357bd530df51458ab9d7fafdaf242, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 3.85
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2f9357bd530df51458ab9d7fafdaf242, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.94
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2f9357bd530df51458ab9d7fafdaf242, type: 3}
       propertyPath: m_LocalRotation.w
@@ -230275,8 +230403,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1560454594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231577,7 +231705,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1571387111}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -232943,7 +233071,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1578859669}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.83, g: 0.83, b: 0.7, a: 1}
@@ -233986,7 +234114,7 @@ MonoBehaviour:
   seed: 405
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1001 &1588394474
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -234556,7 +234684,7 @@ MonoBehaviour:
   seed: 637
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1593308126
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -234791,7 +234919,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1593791063}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -236044,6 +236172,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1605079948}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1605654746
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1605654747}
+  m_Layer: 0
+  m_Name: "f_tu_terror-caminando \xB7 patrulla 1"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1605654747
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605654746}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8, y: 3.85, z: -6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1605805810
 GameObject:
   m_ObjectHideFlags: 0
@@ -238519,7 +238678,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1622307245}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -239262,7 +239421,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1629942780}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -239627,8 +239786,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1630995859
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241996,7 +242155,7 @@ MonoBehaviour:
   seed: 1478
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1648167103
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -242353,7 +242512,7 @@ MonoBehaviour:
   seed: 1101
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1650158416
 GameObject:
   m_ObjectHideFlags: 0
@@ -244688,7 +244847,7 @@ MonoBehaviour:
   seed: 927
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1666158337
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -247598,7 +247757,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1692109135}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -252939,7 +253098,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1736113258}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -253884,7 +254043,7 @@ Transform:
   m_GameObject: {fileID: 1739493981}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -22.721, y: 1.3, z: -2.3499994}
+  m_LocalPosition: {x: -22.291, y: 1.3, z: -2.2499995}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -253911,8 +254070,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1739493984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258350,7 +258509,7 @@ MonoBehaviour:
   seed: 550
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1764033365
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -262230,7 +262389,7 @@ Transform:
   m_GameObject: {fileID: 1787520736}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -22.721, y: 9, z: -2.3499994}
+  m_LocalPosition: {x: -22.291, y: 9, z: -2.2499995}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -262257,8 +262416,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1787520739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263751,7 +263910,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1798064440}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -265013,7 +265172,7 @@ MonoBehaviour:
   seed: 2029
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1804736217
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -269148,8 +269307,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1837488837
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269908,7 +270067,7 @@ MonoBehaviour:
   seed: 260
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1842861514
 GameObject:
   m_ObjectHideFlags: 0
@@ -270797,7 +270956,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1848263668}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -271478,7 +271637,7 @@ MonoBehaviour:
   seed: 1536
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1852796415
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -271768,7 +271927,7 @@ MonoBehaviour:
   seed: 2203
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1853410228
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -272409,8 +272568,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1856402796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278031,8 +278190,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1882500795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278090,7 +278249,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1883850785}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -279565,7 +279724,7 @@ MonoBehaviour:
   seed: 347
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1894529169
 GameObject:
   m_ObjectHideFlags: 0
@@ -279718,7 +279877,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1895690782}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -280984,7 +281143,7 @@ MonoBehaviour:
   seed: 2000
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &1903091541
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -282056,8 +282215,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1912384861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -282745,7 +282904,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1919526320}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -285451,8 +285610,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1935475931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286615,7 +286774,7 @@ MonoBehaviour:
   seed: 1768
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &1947415742
 GameObject:
   m_ObjectHideFlags: 0
@@ -290344,7 +290503,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1976376981}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -291027,8 +291186,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &1982356902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293764,7 +293923,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2003732294}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -294796,7 +294955,7 @@ MonoBehaviour:
   seed: 1826
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &2013519604
 GameObject:
   m_ObjectHideFlags: 0
@@ -295151,7 +295310,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2014208004}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -296269,8 +296428,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &2021645768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297554,7 +297713,7 @@ Transform:
   m_GameObject: {fileID: 2035308416}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: -22.721, y: 1.3, z: -1.13}
+  m_LocalPosition: {x: -22.291, y: 1.3, z: -1.23}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -297581,8 +297740,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &2035308419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297772,7 +297931,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2038635468}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -298575,7 +298734,7 @@ MonoBehaviour:
   seed: 898
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &2046246905
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -299419,7 +299578,7 @@ Transform:
   m_GameObject: {fileID: 2050816449}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -22.721, y: 5.1499996, z: -2.3499994}
+  m_LocalPosition: {x: -22.291, y: 5.1499996, z: -2.2499995}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -299446,8 +299605,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &2050816452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300434,7 +300593,7 @@ MonoBehaviour:
   seed: 2116
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!23 &2058856517
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -301295,7 +301454,7 @@ MonoBehaviour:
   seed: 318
   brightness: 5.8
   emission: {r: 1.8, g: 2.2, b: 1.9, a: 1}
-  lit: 1
+  lit: 0
 --- !u!1 &2065661281
 GameObject:
   m_ObjectHideFlags: 0
@@ -303782,8 +303941,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &2081711568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -305288,8 +305447,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &2090240903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306235,7 +306394,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2101353375}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -307848,7 +308007,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2108655224}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -307989,8 +308148,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &2109820509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -309699,8 +309858,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.25, y: 0.3, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0.02}
+  m_Size: {x: 0.3, y: 0.36, z: 0.14}
+  m_Center: {x: 0, y: 0, z: 0.055}
 --- !u!114 &2119049302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313062,7 +313221,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2143786566}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.77, g: 0.86, b: 0.81, a: 1}
@@ -315753,3 +315912,8 @@ SceneRoots:
   - {fileID: 1928037815}
   - {fileID: 1699777342}
   - {fileID: 877119116}
+  - {fileID: 396733675}
+  - {fileID: 543815874}
+  - {fileID: 1605654747}
+  - {fileID: 1496551239}
+  - {fileID: 166183822}

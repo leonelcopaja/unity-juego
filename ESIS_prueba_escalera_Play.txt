@@ -1,0 +1,2 @@
+Salida (6.63, 3.83, -6.00) meta (8.00, 7.78, -6.00)
+Llegó al tercer piso: True pos:(7.10, 7.75, -6.02) minY:3.83 maxY:7.75 distancia:0.90

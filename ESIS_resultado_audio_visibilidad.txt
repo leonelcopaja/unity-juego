@@ -1,0 +1,4 @@
+Escena: SampleScene
+Luminarias inicialmente apagadas: 76
+Niebla oscura exponencial: .26
+Luz ambiente: .055/.060/.075

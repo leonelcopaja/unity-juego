@@ -1,0 +1,3 @@
+Interruptores corregidos: 40
+Territorios enemigos: 2
+Ambiente: .055/.060/.075; niebla .26

@@ -1,0 +1,21 @@
+OK Luces apagadas al iniciar
+OK Pasos y efectos cargados
+OK Ambiente sonoro activo
+OK Enemigos con audio espacial
+OK Interactuar quieto a 55 cm
+OK Puerta reproduce sonido
+OK Apertura animada en Play
+OK Cierre animado
+OK Interactuar desde dentro sin correr
+OK Abrir desde dentro
+OK Cerrar desde dentro
+OK Clic fuera de 2 m no activa
+OK Pared bloquea el interruptor
+DIAGNÓSTICO interruptor: Interruptor · luces de Laboratorio A a 1.41 m; posición (-8.37, 1.66, -5.89); objetivo (-8.37, 1.30, -7.39)
+DIAGNÓSTICO mismo interruptor: True; encendido antes: False
+DIAGNÓSTICO clic: True; encendido después: True
+OK Encender con clic simulado del jugador
+OK Interruptor reproduce sonido espacial
+OK Las luces conservan su estado sin parpadeos
+OK Apagar con clic simulado del jugador
+OK Emisión visible sincronizada con la luz

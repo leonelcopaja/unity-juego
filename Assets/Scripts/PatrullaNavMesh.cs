@@ -131,13 +131,14 @@ public class PatrullaNavMesh : MonoBehaviour
         movementAudio.PlayOneShot(clip);
     }
 
-    public void FreezeForCapture()
+    public void FreezeForCapture(bool freezeAnimator = true)
     {
         captured=true;
         if(movementAudio!=null)movementAudio.Stop();
         if(agent!=null && agent.isOnNavMesh){agent.isStopped=true;agent.ResetPath();agent.updateRotation=false;}
-        // Keep the current pose, without requiring a new attack animation.
-        foreach(var animator in GetComponentsInChildren<Animator>())animator.speed=0f;
+        // Other enemies keep their pose; the captured enemy can play its capture animation.
+        if(freezeAnimator)
+            foreach(var animator in GetComponentsInChildren<Animator>())animator.speed=0f;
     }
 
     void IrAlSiguientePunto()

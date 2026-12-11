@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
@@ -7,6 +8,7 @@ using UnityEngine.SceneManagement;
 public sealed class ESISGameOver : MonoBehaviour
 {
     private static ESISGameOver active;
+    private static readonly int JumpscareTrigger = Animator.StringToHash("Jumpscare");
     public static bool IsCaught => active != null;
     private Camera view;
     private Transform enemy;
@@ -38,21 +40,102 @@ public sealed class ESISGameOver : MonoBehaviour
         return true;
     }
 
+    public static bool TryCaptureFromMinigame(FirstPersonMapController player)
+    {
+        if (active != null)
+            return false;
+        if (player == null)
+        {
+            Debug.LogError("ESIS: no se encontró al jugador para iniciar el jumpscare por fallo de minijuego.");
+            return false;
+        }
+
+        PatrullaNavMesh[] patrols = FindObjectsByType<PatrullaNavMesh>();
+        PatrullaNavMesh selected = null;
+        PatrullaNavMesh nearest = null;
+        float nearestDistance = float.PositiveInfinity;
+        foreach (PatrullaNavMesh patrol in patrols)
+        {
+            if (patrol == null)
+                continue;
+
+            if (IsHTuTerror(patrol))
+            {
+                selected = patrol;
+                break;
+            }
+
+            float distance = (patrol.transform.position - player.transform.position).sqrMagnitude;
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearest = patrol;
+            }
+        }
+
+        if (selected == null)
+        {
+            selected = nearest;
+            if (selected != null)
+                Debug.LogWarning("ESIS: no se encontró h_tu_terror; se usará la patrulla más cercana para el jumpscare.");
+        }
+        if (selected == null)
+        {
+            Debug.LogError("ESIS: no hay ningún PatrullaNavMesh activo para reproducir el jumpscare del minijuego.");
+            return false;
+        }
+
+        return TryCapture(player, selected);
+    }
+
+    private static bool IsHTuTerror(PatrullaNavMesh patrol)
+    {
+        for (Transform current = patrol.transform; current != null; current = current.parent)
+            if (current.name.IndexOf("h_tu_terror", StringComparison.OrdinalIgnoreCase) >= 0)
+                return true;
+
+        Animator animator = patrol.GetComponentInChildren<Animator>(true);
+        return animator != null &&
+               animator.runtimeAnimatorController != null &&
+               animator.runtimeAnimatorController.name == "Animatronic1Controller";
+    }
+
     private void Begin(FirstPersonMapController player, PatrullaNavMesh hunter)
     {
         enemy = hunter.transform;
         view = player.BeginCapture();
         foreach (var ai in FindObjectsByType<PatrullaNavMesh>(FindObjectsSortMode.None))
-            ai.FreezeForCapture();
+            ai.FreezeForCapture(ai != hunter);
         foreach (var ambience in FindObjectsByType<ESISGameAtmosphere>(FindObjectsSortMode.None))
         {
             ambience.enabled = false;
             foreach (var source in ambience.GetComponents<AudioSource>()) source.Stop();
         }
+        TriggerCaptureAnimation();
         if (view != null) SetupStage();
         music = MakeAudio(0.18f);
         voice = MakeAudio(0.80f);
         StartCoroutine(Sequence());
+    }
+
+    private void TriggerCaptureAnimation()
+    {
+        var animator = enemy.GetComponentInChildren<Animator>();
+        if (animator == null) return;
+
+        foreach (var parameter in animator.parameters)
+        {
+            if (parameter.nameHash != JumpscareTrigger ||
+                parameter.type != AnimatorControllerParameterType.Trigger) continue;
+
+            animator.ResetTrigger(JumpscareTrigger);
+            animator.SetTrigger(JumpscareTrigger);
+            return;
+        }
+
+        if (animator.runtimeAnimatorController != null &&
+            animator.runtimeAnimatorController.name == "Animatronic2Controller")
+            Debug.LogWarning("Animatronic2Controller necesita un Trigger llamado 'Jumpscare' para reproducir Free_Scream.");
     }
 
     private static bool MeshBounds(Transform root, out Bounds bounds)

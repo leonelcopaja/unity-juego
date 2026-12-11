@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
+[DefaultExecutionOrder(-100)]
 public class FirstPersonMapController : MonoBehaviour
 {
     [SerializeField] private Camera viewCamera;
@@ -18,11 +19,85 @@ public class FirstPersonMapController : MonoBehaviour
     private ESISDoor focusedDoor;
     private ESISLightSwitch focusedSwitch;
     private ESISPickup focusedPickup;
+    private ESISPCConsoleEndpoint focusedConsole;
     private ESISInventory inventory;
+    private ESISPCConsoleManager pcConsoleManager;
+    private LectorHojas lectorHojas;
+    private bool readingNote;
+    private bool pcConsoleOpen;
+    private bool worldInteractionConsumedThisFrame;
+    private bool inventoryWasOpenBeforeNote;
+    private bool cursorCapturedBeforeNote;
+    private bool cursorCapturedBeforeConsole;
     [Header("Inventario")]
     [SerializeField, Min(.1f)] private float pickupReach = 2.25f;
     private bool cursorBeforeInventory;
     public ESISInventory Inventory => inventory;
+    public bool IsReadingNote => readingNote;
+    public bool IsPCConsoleOpen => pcConsoleOpen;
+    public bool BlocksWorldSheetInteraction =>
+        readingNote || pcConsoleOpen || worldInteractionConsumedThisFrame ||
+        (inventory != null && inventory.IsOpen);
+    public void RegisterNoteReader(LectorHojas reader) { lectorHojas = reader; }
+    public void RegisterPCConsoleManager(ESISPCConsoleManager manager) { pcConsoleManager = manager; }
+
+    public bool BeginNoteReading(LectorHojas reader)
+    {
+        if (readingNote || pcConsoleOpen || reader == null) return false;
+        lectorHojas = reader;
+        readingNote = true;
+        inventoryWasOpenBeforeNote = inventory != null && inventory.IsOpen;
+        cursorCapturedBeforeNote = cursorCaptured;
+        if (inventoryWasOpenBeforeNote) inventory.SetOpen(false);
+        focusedDoor = null;
+        focusedSwitch = null;
+        focusedPickup = null;
+        focusedConsole = null;
+        sprinting = false;
+        if (footAudio != null) footAudio.Stop();
+        SetCursorCaptured(false);
+        return true;
+    }
+
+    public void EndNoteReading(LectorHojas reader)
+    {
+        if (!readingNote || reader != lectorHojas) return;
+        readingNote = false;
+        if (inventoryWasOpenBeforeNote)
+        {
+            inventory.SetOpen(true);
+            SetCursorCaptured(false);
+        }
+        else SetCursorCaptured(cursorCapturedBeforeNote);
+    }
+
+    public bool BeginPCConsole(ESISPCConsoleManager manager)
+    {
+        if (pcConsoleOpen || readingNote || manager == null || inventory.IsOpen)
+            return false;
+
+        pcConsoleManager = manager;
+        pcConsoleOpen = true;
+        cursorCapturedBeforeConsole = cursorCaptured;
+        focusedDoor = null;
+        focusedSwitch = null;
+        focusedPickup = null;
+        focusedConsole = null;
+        sprinting = false;
+        if (footAudio != null) footAudio.Stop();
+        SetCursorCaptured(false);
+        return true;
+    }
+
+    public void EndPCConsole(ESISPCConsoleManager manager)
+    {
+        if (!pcConsoleOpen || manager != pcConsoleManager)
+            return;
+
+        pcConsoleOpen = false;
+        SetCursorCaptured(cursorCapturedBeforeConsole);
+    }
+
     [SerializeField] private float switchReach = 2.25f;
     [SerializeField, Range(0f, 0.1f)] private float switchAimTolerance = 0.055f;
     private readonly RaycastHit[] interactionHits = new RaycastHit[32];
@@ -105,6 +180,9 @@ public class FirstPersonMapController : MonoBehaviour
         if (footAudio != null) footAudio.Stop();
         if (personalAudio != null) personalAudio.Stop();
         if (breathingAudio != null) breathingAudio.Stop();
+        if (pcConsoleManager != null && pcConsoleOpen)
+            pcConsoleManager.CloseConsole();
+        if (lectorHojas != null) lectorHojas.CerrarHoja();
         if (inventory != null) inventory.SetOpen(false);
         focusedPickup = null;
         sprinting = false;
@@ -197,11 +275,47 @@ public class FirstPersonMapController : MonoBehaviour
 
     private void Update()
     {
+        worldInteractionConsumedThisFrame = false;
         UpdateFlashlight(Time.deltaTime);
         Keyboard keyboard = Keyboard.current;
         Mouse mouse = Mouse.current;
         if (keyboard == null || mouse == null)
             return;
+
+        if (pcConsoleOpen)
+        {
+            if (keyboard.escapeKey.wasPressedThisFrame)
+            {
+                worldInteractionConsumedThisFrame = true;
+                pcConsoleManager.CloseConsole();
+                interactHeld = keyboard.eKey.isPressed;
+                return;
+            }
+            if (pcConsoleOpen)
+            {
+                sprinting = false;
+                if (footAudio != null && footAudio.isPlaying) footAudio.Stop();
+                interactHeld = keyboard.eKey.isPressed;
+                return;
+            }
+        }
+
+        if (readingNote)
+        {
+            if (keyboard.escapeKey.wasPressedThisFrame)
+                lectorHojas.CerrarHoja();
+            if (readingNote)
+            {
+                sprinting = false;
+                if (characterController.isGrounded && verticalSpeed < 0f) verticalSpeed = -1.5f;
+                verticalSpeed += Physics.gravity.y * Time.deltaTime;
+                characterController.Move(Vector3.up * verticalSpeed * Time.deltaTime);
+                UpdateStamina(Time.deltaTime);
+                UpdateBreathing(Time.deltaTime);
+                if (footAudio != null && footAudio.isPlaying) footAudio.Stop();
+            }
+            return;
+        }
 
         if (keyboard.tabKey.wasPressedThisFrame || (inventory.IsOpen && keyboard.escapeKey.wasPressedThisFrame))
         {
@@ -256,9 +370,23 @@ public class FirstPersonMapController : MonoBehaviour
         UpdateStamina(Time.deltaTime);
         UpdateBreathing(Time.deltaTime);
         FindInteraction();
+        focusedConsole = cursorCaptured && pcConsoleManager != null
+            ? pcConsoleManager.FindFocusedConsole(transform.position)
+            : null;
         bool pressed=keyboard.eKey.isPressed;
-        if(cursorCaptured&&pressed&&!interactHeld&&focusedDoor!=null){focusedDoor.TryToggle(transform.position, inventory);}
+        if (cursorCaptured && pressed && !interactHeld)
+        {
+            if (focusedConsole != null && pcConsoleManager.CanOpenConsoles)
+            {
+                worldInteractionConsumedThisFrame = true;
+                pcConsoleManager.TryOpen(focusedConsole);
+            }
+            else if (focusedDoor != null)
+                focusedDoor.TryToggle(transform.position, inventory);
+        }
         interactHeld=pressed;
+        if (pcConsoleOpen)
+            return;
         // Use the same selection that drives the HUD, without casting again on click.
         if (cursorCaptured && !recaptureClick && mouse.leftButton.wasPressedThisFrame)
         {
@@ -352,6 +480,12 @@ public class FirstPersonMapController : MonoBehaviour
     public bool TryInteract()
     {
         FindInteraction();
+        focusedConsole = pcConsoleManager != null
+            ? pcConsoleManager.FindFocusedConsole(transform.position)
+            : null;
+        if (focusedConsole != null && pcConsoleManager.CanOpenConsoles &&
+            pcConsoleManager.TryOpen(focusedConsole))
+            return true;
         if(focusedPickup!=null) return focusedPickup.Collect(inventory);
         if(focusedSwitch!=null){focusedSwitch.Toggle();return true;}
         if(focusedDoor!=null) return focusedDoor.TryToggle(transform.position, inventory);
@@ -494,6 +628,8 @@ public class FirstPersonMapController : MonoBehaviour
 
     private void OnGUI()
     {
+        if (readingNote || pcConsoleOpen) return;
+
         GUIStyle style = new GUIStyle(GUI.skin.box)
         {
             alignment = TextAnchor.MiddleLeft,
@@ -508,12 +644,14 @@ public class FirstPersonMapController : MonoBehaviour
         GUI.Box(new Rect(18, 18, Mathf.Min(1200,Screen.width-36), 38), "WASD MOVER · SHIFT CORRER · E PUERTAS · CLIC LUCES/OBJETOS · F LINTERNA · TAB INVENTARIO · R RECARGAR", style);
         if (inventory != null && inventory.IsOpen)
         {
-            inventory.Draw(this);
+            inventory.Draw(this, lectorHojas);
             inventory.DrawNotice();
             return;
         }
         if (inventory != null) inventory.DrawNotice();
-        string hint=focusedDoor!=null?focusedDoor.GetPrompt(inventory):null;
+        string hint = focusedConsole != null
+            ? pcConsoleManager.GetPrompt(focusedConsole)
+            : focusedDoor != null ? focusedDoor.GetPrompt(inventory) : null;
         if(hint!=null){style.alignment=TextAnchor.MiddleCenter;GUI.Box(new Rect(Screen.width/2-240,Screen.height-100,480,40),hint,style);}
 
         if (cursorCaptured)

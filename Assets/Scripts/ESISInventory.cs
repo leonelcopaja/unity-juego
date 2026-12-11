@@ -40,6 +40,8 @@ public sealed class ESISInventory : MonoBehaviour
         if (pickup == null || !pickup.Available) return false;
         if (pickup.ItemKind == ESISPickup.Kind.Key && HasKey(pickup.ItemId))
         { Notify("Ya tienes esta llave"); return false; }
+        if (pickup.ItemKind == ESISPickup.Kind.Note && HasNote(pickup.ItemId))
+        { Notify("Ya tienes esta hoja"); return false; }
         int free = -1;
         for (int i = 0; i < Capacity; i++)
         {
@@ -52,6 +54,39 @@ public sealed class ESISInventory : MonoBehaviour
         slots[free] = new Slot { kind = pickup.ItemKind, id = pickup.ItemId, label = pickup.DisplayName,
             description = pickup.Description, count = 1 };
         Notify("Recogido: " + pickup.DisplayName); Sound(); return true;
+    }
+
+    public bool TryAddNote(string id, string label, string description)
+    {
+        if (string.IsNullOrWhiteSpace(id)) return false;
+        if (HasNote(id)) { Notify("Ya tienes esta hoja"); return false; }
+
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (slots[i] != null) continue;
+            slots[i] = new Slot
+            {
+                kind = ESISPickup.Kind.Note,
+                id = id,
+                label = label,
+                description = description,
+                count = 1
+            };
+            Notify("Hoja añadida: " + label);
+            Sound();
+            return true;
+        }
+
+        Notify("Inventario lleno");
+        return false;
+    }
+
+    public bool HasNote(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return false;
+        foreach (var slot in slots)
+            if (slot != null && slot.kind == ESISPickup.Kind.Note && slot.id == id) return true;
+        return false;
     }
 
     public bool HasKey(string id)
@@ -96,7 +131,7 @@ public sealed class ESISInventory : MonoBehaviour
         Fill(r, new Color(.04f,.04f,.04f,.86f));
         GUI.Label(r, notice, Label(13, TextAnchor.MiddleCenter, new Color(.92f,.90f,.84f)));
     }
-    public void Draw(FirstPersonMapController player)
+    public void Draw(FirstPersonMapController player, LectorHojas lectorHojas)
     {
         if (!IsOpen) return;
         Color ink = new Color(.88f,.86f,.81f);
@@ -114,7 +149,12 @@ public sealed class ESISInventory : MonoBehaviour
             Fill(r, i==selected ? new Color(.68f,.67f,.60f) : new Color(.25f,.25f,.24f));
             Fill(new Rect(r.x+1,r.y+1,r.width-2,r.height-2),new Color(.13f,.135f,.136f));
             Slot slot = slots[i];
-            if (GUI.Button(r, GUIContent.none, GUIStyle.none)) selected=i;
+            if (GUI.Button(r, GUIContent.none, GUIStyle.none))
+            {
+                selected=i;
+                if (slot != null && slot.kind == ESISPickup.Kind.Note && lectorHojas != null)
+                    lectorHojas.AbrirHojaGuardada(slot.id);
+            }
             if (slot != null && slot.kind == ESISPickup.Kind.Battery)
             {
                 float bw = Mathf.Min(30f,cell*.48f), bx = r.center.x-bw*.5f, by = r.y+12;
@@ -140,7 +180,7 @@ public sealed class ESISInventory : MonoBehaviour
         GUI.Label(new Rect(x+16,detailsY,w-32,24), current == null ? "Espacio vacio" : current.label,Label(15,TextAnchor.MiddleLeft,ink));
         string detail = current == null ? "Recoge objetos con clic izquierdo." : current.kind == ESISPickup.Kind.Battery
             ? "Recupera " + Mathf.RoundToInt(batteryRecharge*100f) + "% de la linterna. R para usar una pila."
-            : current.description;
+            : current.kind == ESISPickup.Kind.Note ? "Clic para leer esta hoja." : current.description;
         float buttonY = y+h-43;
         GUI.Label(new Rect(x+16,detailsY+24,w-32,Mathf.Max(22,buttonY-detailsY-28)),detail,Label(12,TextAnchor.UpperLeft,ink));
         if (current != null && current.kind == ESISPickup.Kind.Battery)

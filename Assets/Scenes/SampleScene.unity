@@ -9938,6 +9938,9 @@ MonoBehaviour:
   width: 1.5119989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &73196051
 GameObject:
   m_ObjectHideFlags: 0
@@ -33106,6 +33109,9 @@ MonoBehaviour:
   width: 2.064
   height: 2.04
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &233501096
 GameObject:
   m_ObjectHideFlags: 0
@@ -41164,6 +41170,9 @@ MonoBehaviour:
   width: 2.4089992
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &292912312
 GameObject:
   m_ObjectHideFlags: 0
@@ -48014,6 +48023,9 @@ MonoBehaviour:
   width: 1.7879989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &341106112
 GameObject:
   m_ObjectHideFlags: 0
@@ -48228,6 +48240,9 @@ MonoBehaviour:
   width: 1.5119989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &344012336
 GameObject:
   m_ObjectHideFlags: 0
@@ -61083,6 +61098,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &430942930
 GameObject:
   m_ObjectHideFlags: 0
@@ -62081,6 +62099,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &437780594
 GameObject:
   m_ObjectHideFlags: 0
@@ -79418,6 +79439,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &548721810
 GameObject:
   m_ObjectHideFlags: 0
@@ -84598,6 +84622,9 @@ MonoBehaviour:
   width: 1.7880003
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &584525865
 GameObject:
   m_ObjectHideFlags: 0
@@ -85861,6 +85888,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &595618673
 GameObject:
   m_ObjectHideFlags: 0
@@ -96885,6 +96915,9 @@ MonoBehaviour:
   width: 1.5119989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &672962985
 GameObject:
   m_ObjectHideFlags: 0
@@ -103586,6 +103619,9 @@ MonoBehaviour:
   width: 1.5120001
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &717445087
 GameObject:
   m_ObjectHideFlags: 0
@@ -106642,6 +106678,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &734208120
 GameObject:
   m_ObjectHideFlags: 0
@@ -118763,6 +118802,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &817306154
 GameObject:
   m_ObjectHideFlags: 0
@@ -124808,6 +124850,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &850787864
 GameObject:
   m_ObjectHideFlags: 0
@@ -132025,6 +132070,9 @@ MonoBehaviour:
   width: 1.7879989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1001 &902548631
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -134846,6 +134894,9 @@ MonoBehaviour:
   width: 1.512
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &928880230
 GameObject:
   m_ObjectHideFlags: 0
@@ -141850,6 +141901,9 @@ MonoBehaviour:
   width: 1.5119989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &965098973
 GameObject:
   m_ObjectHideFlags: 0
@@ -142497,6 +142551,9 @@ MonoBehaviour:
   width: 1.7879989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &970382570
 GameObject:
   m_ObjectHideFlags: 0
@@ -144015,8 +144072,18 @@ MonoBehaviour:
   walkSpeed: 3.6
   runSpeed: 5.4
   mouseSensitivity: 0.075
+  pickupReach: 2.25
   switchReach: 2.25
   switchAimTolerance: 0.055
+  flashlightBatterySeconds: 60
+  flashlightIntensity: 6.5
+  flashlightRange: 18
+  flashlightSpotAngle: 62
+  flashlightLowThreshold: 0.15
+  flashlightLowIntensityFactor: 0.55
+  extendVisibilityWithFlashlight: 1
+  flashlightOnFogDensity: 0.2
+  flashlightClickVolume: 0.38
   sprintDuration: 4
   recoveryDuration: 12
   recoveryDelay: 2
@@ -145394,6 +145461,9 @@ MonoBehaviour:
   width: 1.5119989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &991772699
 GameObject:
   m_ObjectHideFlags: 0
@@ -154889,6 +154959,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1059681482
 GameObject:
   m_ObjectHideFlags: 0
@@ -188798,6 +188871,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1297773332
 GameObject:
   m_ObjectHideFlags: 0
@@ -211236,6 +211312,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1001 &1450703607
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -216987,6 +217066,9 @@ MonoBehaviour:
   width: 1.7879999
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1484663211
 GameObject:
   m_ObjectHideFlags: 0
@@ -219199,6 +219281,9 @@ MonoBehaviour:
   width: 1.7879999
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1500113780
 GameObject:
   m_ObjectHideFlags: 0
@@ -224957,6 +225042,9 @@ MonoBehaviour:
   width: 1.5120001
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1001 &1530145650
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -227226,7 +227314,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.3
-  m_Speed: 0.7
+  m_Speed: 0.9
   m_Acceleration: 12
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -252070,6 +252158,9 @@ MonoBehaviour:
   width: 1.787997
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1727415254
 GameObject:
   m_ObjectHideFlags: 0
@@ -268347,6 +268438,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1831257461
 GameObject:
   m_ObjectHideFlags: 0
@@ -273531,6 +273625,9 @@ MonoBehaviour:
   width: 1.7879989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1859236834
 GameObject:
   m_ObjectHideFlags: 0
@@ -274099,6 +274196,9 @@ MonoBehaviour:
   width: 1.512
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1864008348
 GameObject:
   m_ObjectHideFlags: 0
@@ -278929,6 +279029,9 @@ MonoBehaviour:
   width: 1.5120001
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1001 &1889607262
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -280430,6 +280533,9 @@ MonoBehaviour:
   width: 1.7879989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1898785239
 GameObject:
   m_ObjectHideFlags: 0
@@ -285726,6 +285832,9 @@ MonoBehaviour:
   width: 1.5119989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1938129138
 GameObject:
   m_ObjectHideFlags: 0
@@ -287146,6 +287255,9 @@ MonoBehaviour:
   width: 1.7879999
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &1950187597
 GameObject:
   m_ObjectHideFlags: 0
@@ -306280,6 +306392,9 @@ MonoBehaviour:
   width: 1.5119998
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &2100966787
 GameObject:
   m_ObjectHideFlags: 0
@@ -312155,6 +312270,9 @@ MonoBehaviour:
   width: 1.512
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &2133990566
 GameObject:
   m_ObjectHideFlags: 0
@@ -313037,6 +313155,9 @@ MonoBehaviour:
   width: 1.7879989
   height: 2.3
   speed: 100
+  startsLocked: 0
+  requiredKeyId: laboratorio_a
+  requiredKeyName: Llave del Laboratorio A
 --- !u!1 &2142890836
 GameObject:
   m_ObjectHideFlags: 0

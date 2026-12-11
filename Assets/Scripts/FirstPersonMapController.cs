@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(CharacterController))]
 public class FirstPersonMapController : MonoBehaviour
@@ -19,6 +20,11 @@ public class FirstPersonMapController : MonoBehaviour
     private ESISLightSwitch focusedSwitch;
     private ESISPickup focusedPickup;
     private ESISInventory inventory;
+    private readonly ESISNoteJournal journal = new ESISNoteJournal();
+    private bool cursorBeforeJournal;
+    private readonly ESISPauseMenu pauseMenu = new ESISPauseMenu();
+    private int resumeFrame = -1;
+    public ESISNoteJournal Journal => journal;
     [Header("Inventario")]
     [SerializeField, Min(.1f)] private float pickupReach = 2.25f;
     private bool cursorBeforeInventory;
@@ -102,10 +108,12 @@ public class FirstPersonMapController : MonoBehaviour
     // Called once when the player is caught. Preserve the working interaction code.
     public Camera BeginCapture()
     {
+        pauseMenu.Close();
         if (footAudio != null) footAudio.Stop();
         if (personalAudio != null) personalAudio.Stop();
         if (breathingAudio != null) breathingAudio.Stop();
         if (inventory != null) inventory.SetOpen(false);
+        journal.Close();
         focusedPickup = null;
         sprinting = false;
         focusedDoor = null;
@@ -197,11 +205,37 @@ public class FirstPersonMapController : MonoBehaviour
 
     private void Update()
     {
-        UpdateFlashlight(Time.deltaTime);
         Keyboard keyboard = Keyboard.current;
         Mouse mouse = Mouse.current;
+        if (pauseMenu.IsOpen)
+        {
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && pauseMenu.EscapeRequestsResume())
+                ResumeGame();
+            return;
+        }
+        if (resumeFrame == Time.frameCount || ESISGameOver.IsCaught) return;
+        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && !journal.IsOpen && !inventory.IsOpen)
+        {
+            OpenPause();
+            return;
+        }
+        UpdateFlashlight(Time.deltaTime);
         if (keyboard == null || mouse == null)
             return;
+
+        if (journal.IsOpen)
+        {
+            if (keyboard.escapeKey.wasPressedThisFrame || keyboard.jKey.wasPressedThisFrame)
+                CloseJournal();
+            UpdateJournalMovement(keyboard);
+            return;
+        }
+        if (!inventory.IsOpen && keyboard.jKey.wasPressedThisFrame)
+        {
+            OpenJournal(null);
+            UpdateJournalMovement(keyboard);
+            return;
+        }
 
         if (keyboard.tabKey.wasPressedThisFrame || (inventory.IsOpen && keyboard.escapeKey.wasPressedThisFrame))
         {
@@ -236,9 +270,6 @@ public class FirstPersonMapController : MonoBehaviour
             if (keyboard.rKey.wasPressedThisFrame) inventory.UseBattery(this);
             return;
         }
-        if (keyboard.escapeKey.wasPressedThisFrame)
-            SetCursorCaptured(!cursorCaptured);
-
         bool recaptureClick = !cursorCaptured && mouse.leftButton.wasPressedThisFrame;
         if (recaptureClick) SetCursorCaptured(true);
         if (cursorCaptured && keyboard.rKey.wasPressedThisFrame) inventory.UseBattery(this);
@@ -262,10 +293,90 @@ public class FirstPersonMapController : MonoBehaviour
         // Use the same selection that drives the HUD, without casting again on click.
         if (cursorCaptured && !recaptureClick && mouse.leftButton.wasPressedThisFrame)
         {
-            if (focusedPickup != null) focusedPickup.Collect(inventory);
+            if (focusedPickup != null) InteractPickup(focusedPickup);
             else if (focusedSwitch != null) focusedSwitch.Toggle();
         }
         UpdateFootsteps(keyboard);
+    }
+
+    private void OpenPause()
+    {
+        if (ESISGameOver.IsCaught || pauseMenu.IsOpen) return;
+        focusedDoor = null; focusedSwitch = null; focusedPickup = null;
+        sprinting = false;
+        if (footAudio != null) footAudio.Stop();
+        pauseMenu.Open(gameObject.scene);
+        SetCursorCaptured(false);
+    }
+
+    private void ResumeGame()
+    {
+        pauseMenu.Close();
+        SetCursorCaptured(true);
+        resumeFrame = Time.frameCount;
+        interactHeld = Keyboard.current != null && Keyboard.current.eKey.isPressed;
+    }
+
+    private void ChangeSceneFromPause(bool restart)
+    {
+        string sceneName = restart ? gameObject.scene.name : "MenuPrincipal";
+        if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        {
+            pauseMenu.ShowError("No se encuentra la escena: " + sceneName);
+            return;
+        }
+        pauseMenu.Close();
+        resumeFrame = Time.frameCount;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        SceneManager.LoadScene(sceneName);
+    }
+
+    private void OnDisable()
+    {
+        // Never leave global time or audio paused when this player is removed.
+        pauseMenu.Close();
+    }
+
+    private bool InteractPickup(ESISPickup pickup)
+    {
+        if (pickup == null || !pickup.Available) return false;
+        if (pickup.ItemKind != ESISPickup.Kind.Note) return pickup.Collect(inventory);
+        if (ESISGameOver.IsCaught || inventory.IsOpen || journal.IsOpen) return false;
+        OpenJournal(pickup);
+        return true;
+    }
+
+    private void OpenJournal(ESISPickup note)
+    {
+        cursorBeforeJournal = cursorCaptured;
+        if (note == null) journal.Open();
+        else journal.Read(note);
+        focusedDoor = null;
+        focusedSwitch = null;
+        focusedPickup = null;
+        sprinting = false;
+        if (footAudio != null) footAudio.Stop();
+        SetCursorCaptured(false);
+    }
+
+    private void CloseJournal()
+    {
+        journal.Close();
+        if (!ESISGameOver.IsCaught) SetCursorCaptured(cursorBeforeJournal);
+    }
+
+    private void UpdateJournalMovement(Keyboard keyboard)
+    {
+        // Like the inventory, the journal blocks movement but never pauses the world.
+        sprinting = false;
+        if (characterController.isGrounded && verticalSpeed < 0f) verticalSpeed = -1.5f;
+        verticalSpeed += Physics.gravity.y * Time.deltaTime;
+        characterController.Move(Vector3.up * verticalSpeed * Time.deltaTime);
+        UpdateStamina(Time.deltaTime);
+        UpdateBreathing(Time.deltaTime);
+        if (footAudio != null && footAudio.isPlaying) footAudio.Stop();
+        interactHeld = keyboard.eKey.isPressed;
     }
 
     // Finds the first solid surface or switch trigger on this ray.
@@ -299,7 +410,7 @@ public class FirstPersonMapController : MonoBehaviour
         focusedDoor = null;
         focusedSwitch = null;
         focusedPickup = null;
-        if (!cursorCaptured || viewCamera == null || (inventory != null && inventory.IsOpen)) return;
+        if (!cursorCaptured || viewCamera == null || (inventory != null && inventory.IsOpen) || journal.IsOpen) return;
         Transform cameraTransform = viewCamera.transform;
         Vector3 origin = cameraTransform.position;
         Vector3 direction = cameraTransform.forward;
@@ -351,13 +462,14 @@ public class FirstPersonMapController : MonoBehaviour
     }
     public bool TryInteract()
     {
+        if (pauseMenu.IsOpen || ESISGameOver.IsCaught) return false;
         FindInteraction();
-        if(focusedPickup!=null) return focusedPickup.Collect(inventory);
+        if(focusedPickup!=null) return InteractPickup(focusedPickup);
         if(focusedSwitch!=null){focusedSwitch.Toggle();return true;}
         if(focusedDoor!=null) return focusedDoor.TryToggle(transform.position, inventory);
         return false;
     }
-    public bool TryClickSwitch(){FindInteraction();if(focusedSwitch==null)return false;focusedSwitch.Toggle();return true;}
+    public bool TryClickSwitch(){if(pauseMenu.IsOpen || ESISGameOver.IsCaught)return false;FindInteraction();if(focusedSwitch==null)return false;focusedSwitch.Toggle();return true;}
 
     private void Look(Mouse mouse)
     {
@@ -494,6 +606,14 @@ public class FirstPersonMapController : MonoBehaviour
 
     private void OnGUI()
     {
+        if (pauseMenu.IsOpen)
+        {
+            var action = pauseMenu.Draw();
+            if (action == ESISPauseMenu.Action.Resume) ResumeGame();
+            else if (action == ESISPauseMenu.Action.Restart) ChangeSceneFromPause(true);
+            else if (action == ESISPauseMenu.Action.MainMenu) ChangeSceneFromPause(false);
+            return;
+        }
         GUIStyle style = new GUIStyle(GUI.skin.box)
         {
             alignment = TextAnchor.MiddleLeft,
@@ -505,7 +625,12 @@ public class FirstPersonMapController : MonoBehaviour
         style.fontSize=Mathf.Clamp(Mathf.RoundToInt(Screen.width/85f),11,16);
         DrawStamina();
         DrawFlashlightBattery();
-        GUI.Box(new Rect(18, 18, Mathf.Min(1200,Screen.width-36), 38), "WASD MOVER · SHIFT CORRER · E PUERTAS · CLIC LUCES/OBJETOS · F LINTERNA · TAB INVENTARIO · R RECARGAR", style);
+        GUI.Box(new Rect(18, 18, Mathf.Min(1200,Screen.width-36), 38), "WASD MOVER · SHIFT CORRER · E PUERTAS · CLIC LUCES/OBJETOS · F LINTERNA · TAB INVENTARIO · R RECARGAR · J DIARIO · ESC PAUSA", style);
+        if (journal.IsOpen)
+        {
+            if (journal.Draw()) CloseJournal();
+            return;
+        }
         if (inventory != null && inventory.IsOpen)
         {
             inventory.Draw(this);
@@ -524,7 +649,7 @@ public class FirstPersonMapController : MonoBehaviour
                 GUI.DrawTexture(new Rect(Screen.width*.5f-9,Screen.height*.5f-11,18,22),handIcon);
                 var pickupStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 12 };
                 pickupStyle.normal.textColor = new Color(.90f,.88f,.82f);
-                GUI.Label(new Rect(Screen.width*.5f-150,Screen.height*.5f+16,300,22),"Clic para recoger: "+focusedPickup.DisplayName,pickupStyle);
+                GUI.Label(new Rect(Screen.width*.5f-150,Screen.height*.5f+16,300,22),(focusedPickup.ItemKind == ESISPickup.Kind.Note ? "Clic para leer: " : "Clic para recoger: ") + focusedPickup.DisplayName,pickupStyle);
             }
             else if(focusedSwitch!=null&&handIcon!=null)
             {GUI.DrawTexture(new Rect(Screen.width*.5f-9,Screen.height*.5f-11,18,22),handIcon);var hintStyle=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=11};hintStyle.normal.textColor=new Color(.86f,.86f,.82f);GUI.Label(new Rect(Screen.width*.5f-90,Screen.height*.5f+16,180,19),focusedSwitch.IsOn?"Clic para apagar":"Clic para encender",hintStyle);}

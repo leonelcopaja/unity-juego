@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f50e634fef442c9b0d96717c119a32b, type: 3}
+  m_Name: ESISQuestionBank
+  m_EditorClassIdentifier: 
+  questions:
+  - id: DB_01
+    subject: 0
+    prompt: "¿Qué identifica de forma única cada fila de una tabla?"
+    optionA: "La clave primaria"
+    optionB: "La clave foránea"
+    optionC: "La vista"
+    correctAnswer: 1
+    approval: 1
+  - id: DB_02
+    subject: 0
+    prompt: "¿Qué instrucción SQL consulta filas de una tabla?"
+    optionA: "DROP"
+    optionB: "SELECT"
+    optionC: "UPDATE"
+    correctAnswer: 2
+    approval: 1
+  - id: FP_01
+    subject: 1
+    prompt: "¿Qué estructura repite instrucciones mientras una condición sea verdadera?"
+    optionA: "if"
+    optionB: "while"
+    optionC: "switch"
+    correctAnswer: 2
+    approval: 1
+  - id: FP_02
+    subject: 1
+    prompt: "¿Qué palabra devuelve un resultado desde una función?"
+    optionA: "return"
+    optionB: "class"
+    optionC: "using"
+    correctAnswer: 1
+    approval: 1
+  - id: NET_01
+    subject: 2
+    prompt: "¿Qué dispositivo encamina paquetes entre redes distintas?"
+    optionA: "Repetidor"
+    optionB: "Router"
+    optionC: "Hub"
+    correctAnswer: 2
+    approval: 1
+  - id: NET_02
+    subject: 2
+    prompt: "¿Qué servicio asigna automáticamente una configuración IP a un cliente?"
+    optionA: "DHCP"
+    optionB: "DNS"
+    optionC: "FTP"
+    correctAnswer: 1
+    approval: 1
+  - id: SE_01
+    subject: 3
+    prompt: "¿Qué describe principalmente un requisito funcional?"
+    optionA: "Un comportamiento o servicio que ofrece el sistema"
+    optionB: "El color del editor de código"
+    optionC: "La marca del servidor"
+    correctAnswer: 1
+    approval: 1
+  - id: SE_02
+    subject: 3
+    prompt: "¿Qué comprueba una prueba unitaria?"
+    optionA: "El sistema completo en producción"
+    optionB: "Un componente pequeño de forma aislada"
+    optionC: "La instalación física del equipo"
+    correctAnswer: 2
+    approval: 1

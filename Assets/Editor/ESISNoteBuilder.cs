@@ -9,7 +9,12 @@ public static class ESISNoteBuilder
     private const string Folder = "Assets/ESISPickupMaterials";
 
     [MenuItem("GameObject/ESIS/Nota interactiva", false, 12)]
-    private static void CreateNote()
+    private static void CreateNote() { Create(false); }
+
+    [MenuItem("GameObject/ESIS/Documento cifrado B", false, 13)]
+    private static void CreateCipher() { Create(true); }
+
+    private static void Create(bool cipher)
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
         {
@@ -35,7 +40,7 @@ public static class ESISNoteBuilder
         if (!scene.IsValid() || !scene.isLoaded) return;
         Material paper = GetMaterial("Nota_Papel", new Color(.84f,.78f,.63f));
         Material ink = GetMaterial("Nota_Tinta", new Color(.23f,.19f,.14f));
-        GameObject root = new GameObject("Nota interactiva");
+        GameObject root = new GameObject(cipher ? "Documento cifrado" : "Nota interactiva");
         SceneManager.MoveGameObjectToScene(root, scene);
         root.transform.position = position;
         Part(root.transform,"Papel",Vector3.zero,new Vector3(.19f,.003f,.26f),paper);
@@ -53,9 +58,10 @@ public static class ESISNoteBuilder
         SerializedObject so = new SerializedObject(pickup);
         so.FindProperty("kind").enumValueIndex = (int)ESISPickup.Kind.Note;
         so.FindProperty("itemId").stringValue = "nota_" + System.Guid.NewGuid().ToString("N");
-        so.FindProperty("displayName").stringValue = "Nota del vigilante";
+        so.FindProperty("displayName").stringValue = cipher ? "Mensaje cifrado" : "Nota del vigilante";
         so.FindProperty("description").stringValue = "Si encuentras esta nota, no recorras los pasillos sin cuidado.\n\nBusca las llaves antes de entrar a las habitaciones cerradas.";
         so.ApplyModifiedPropertiesWithoutUndo();
+        if (cipher) root.AddComponent<ESISCipherNote>();
         Undo.RegisterCreatedObjectUndo(root,"Crear nota ESIS");
         EditorSceneManager.MarkSceneDirty(scene);
         Selection.activeGameObject = root;

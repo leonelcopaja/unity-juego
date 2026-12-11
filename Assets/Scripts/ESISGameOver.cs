@@ -1,12 +1,28 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
 // Scene-local capture presentation; no new components need to be assigned.
 public sealed class ESISGameOver : MonoBehaviour
 {
     private static ESISGameOver active;
+    private PlayableGraph attackGraph;
+    private AnimationClipPlayable attackPlayable;
+    private Animator attackAnimator;
+    private AnimationClip attackClip;
+    private Transform attackHead;
+    private Vector3 attackHeadLocal;
+    private float attackStart, attackSpeed;
+    private bool attackReady;
+    private RuntimeAnimatorController previousController;
+    private Avatar previousAvatar;
+    private bool previousRootMotion;
+    private AnimatorCullingMode previousCulling;
+    private bool previousAnimatorEnabled;
+    private float previousAnimatorSpeed;
     public static bool IsCaught => active != null;
     private Camera view;
     private Transform enemy;
@@ -42,17 +58,140 @@ public sealed class ESISGameOver : MonoBehaviour
     {
         enemy = hunter.transform;
         view = player.BeginCapture();
-        foreach (var ai in FindObjectsByType<PatrullaNavMesh>(FindObjectsSortMode.None))
+        foreach (var ai in FindObjectsByType<PatrullaNavMesh>())
             ai.FreezeForCapture();
-        foreach (var ambience in FindObjectsByType<ESISGameAtmosphere>(FindObjectsSortMode.None))
+        foreach (var ambience in FindObjectsByType<ESISGameAtmosphere>())
         {
             ambience.enabled = false;
             foreach (var source in ambience.GetComponents<AudioSource>()) source.Stop();
         }
-        if (view != null) SetupStage();
+        if (view != null)
+        {
+            SetupStage();
+            PrepareAttack(hunter);
+        }
         music = MakeAudio(0.18f);
         voice = MakeAudio(0.80f);
         StartCoroutine(Sequence());
+    }
+
+    // The original patrol AnimatorController is not edited. Only the captured enemy
+    // receives an isolated animation graph; the other enemy remains frozen.
+    private void PrepareAttack(PatrullaNavMesh hunter)
+    {
+        var assets = Resources.Load<ESISJumpscareAssets>("ESISJumpscare/AttackAssets");
+        bool upper = hunter.territory == PatrullaNavMesh.Territory.UpperFloors;
+        attackClip = assets == null ? null : (upper ? assets.upperClip : assets.groundClip);
+        Avatar importedAvatar = assets == null ? null : (upper ? assets.upperAvatar : assets.groundAvatar);
+        if (attackClip == null || !attackClip.humanMotion || attackClip.length <= .01f)
+        {
+            Debug.LogWarning("ESIS D: Free_Scream no disponible o no Humanoid; se conserva el jumpscare anterior.");
+            return;
+        }
+        string expected = upper ? "Animatronic2Controller" : "Animatronic1Controller";
+        var animators = enemy.GetComponentsInChildren<Animator>();
+        foreach (var a in animators)
+            if (a.runtimeAnimatorController != null && a.runtimeAnimatorController.name == expected)
+            { attackAnimator = a; break; }
+        if (attackAnimator == null)
+            foreach (var a in animators)
+                if (a.avatar != null && a.avatar.isValid && a.avatar.isHuman)
+                { attackAnimator = a; break; }
+        if (attackAnimator == null && animators.Length > 0) attackAnimator = animators[0];
+        if (attackAnimator == null)
+        {
+            Debug.LogWarning("ESIS D: no se encontró Animator; se conserva el jumpscare anterior.");
+            return;
+        }
+        previousAvatar = attackAnimator.avatar;
+        previousController = attackAnimator.runtimeAnimatorController;
+        previousRootMotion = attackAnimator.applyRootMotion;
+        previousCulling = attackAnimator.cullingMode;
+        previousAnimatorEnabled = attackAnimator.enabled;
+        previousAnimatorSpeed = attackAnimator.speed;
+        Avatar targetAvatar = previousAvatar != null && previousAvatar.isHuman && previousAvatar.isValid
+            ? previousAvatar : importedAvatar;
+        if (targetAvatar == null || !targetAvatar.isHuman || !targetAvatar.isValid)
+        {
+            Debug.LogWarning("ESIS D: Avatar humanoide no válido; se conserva el jumpscare anterior.");
+            attackAnimator = null;
+            return;
+        }
+        Vector3 pos = enemy.position;
+        Quaternion rot = enemy.rotation;
+        try
+        {
+            attackAnimator.avatar = targetAvatar;
+            attackAnimator.runtimeAnimatorController = null;
+            attackAnimator.applyRootMotion = false;
+            attackAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            attackAnimator.enabled = true;
+            attackAnimator.speed = 1f;
+            attackGraph = PlayableGraph.Create("ESIS D - Free_Scream");
+            attackGraph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+            attackPlayable = AnimationClipPlayable.Create(attackGraph, attackClip);
+            attackPlayable.SetApplyFootIK(false);
+            attackPlayable.SetApplyPlayableIK(false);
+            attackPlayable.SetSpeed(0d);
+            var output = AnimationPlayableOutput.Create(attackGraph, "Attack", attackAnimator);
+            output.SetSourcePlayable(attackPlayable);
+            attackStart = Mathf.Clamp(assets.clipStartSeconds, 0f, Mathf.Max(0f, attackClip.length - .01f));
+            attackSpeed = Mathf.Clamp(assets.clipSpeed, .25f, 5f);
+            attackGraph.Play();
+            attackPlayable.SetTime(attackStart);
+            attackGraph.Evaluate(0f);
+            enemy.SetPositionAndRotation(pos, rot);
+            if (!attackAnimator.isHuman || !attackAnimator.isInitialized)
+                throw new System.InvalidOperationException("Animator no inicializado como Humanoid.");
+            attackHead = attackAnimator.GetBoneTransform(HumanBodyBones.Head);
+            if (attackHead == null)
+                throw new System.InvalidOperationException("No se encontró el hueso Head.");
+            attackHeadLocal = enemy.InverseTransformPoint(attackHead.position);
+            attackReady = true;
+            Debug.Log("ESIS D: Free_Scream activo para " + enemy.name);
+        }
+        catch (System.Exception ex)
+        {
+            StopAttack(true);
+            enemy.SetPositionAndRotation(pos, rot);
+            Debug.LogWarning("ESIS D: no se pudo iniciar Free_Scream; se conserva el jumpscare anterior. " + ex.Message);
+        }
+    }
+
+    private void SampleAttack(float elapsed)
+    {
+        if (!attackReady || !attackGraph.IsValid()) return;
+        try
+        {
+            attackPlayable.SetTime(Mathf.Min(attackStart + elapsed * attackSpeed, Mathf.Max(0f, attackClip.length - .001f)));
+            attackGraph.Evaluate(0f);
+        }
+        catch (System.Exception ex)
+        {
+            StopAttack(true);
+            Debug.LogWarning("ESIS D: se interrumpió Free_Scream; se conserva el jumpscare anterior. " + ex.Message);
+        }
+    }
+
+    private void StopAttack(bool restoreController)
+    {
+        attackReady = false;
+        if (attackGraph.IsValid()) attackGraph.Destroy();
+        if (attackAnimator != null)
+        {
+            attackAnimator.speed = 0f;
+            if (restoreController)
+            {
+                attackAnimator.avatar = previousAvatar;
+                attackAnimator.runtimeAnimatorController = previousController;
+                attackAnimator.applyRootMotion = previousRootMotion;
+                attackAnimator.cullingMode = previousCulling;
+                attackAnimator.enabled = previousAnimatorEnabled;
+                attackAnimator.speed = previousAnimatorSpeed;
+            }
+        }
+        attackAnimator = null;
+        attackHead = null;
     }
 
     private static bool MeshBounds(Transform root, out Bounds bounds)
@@ -161,12 +300,18 @@ public sealed class ESISGameOver : MonoBehaviour
         float lunge = Pulse(elapsed, 0f, .105f, .57f);
         float impact = Mathf.Exp(-Mathf.Max(0f, elapsed - .09f) * 7f) * Mathf.Clamp01(elapsed / .06f);
         Vector3 right = Vector3.Cross(Vector3.up, front).normalized;
-        float twist = Mathf.Sin(elapsed * 21f) * (2f + 7f * impact);
-        Quaternion tilt = Quaternion.AngleAxis(12f * lunge, right) * Quaternion.AngleAxis(twist, Vector3.up);
+        float twist = Mathf.Sin(elapsed * 21f) * (attackReady ? (1f + 3f * impact) : (2f + 7f * impact));
+        Quaternion tilt = Quaternion.AngleAxis((attackReady ? 5f : 12f) * lunge, right) * Quaternion.AngleAxis(twist, Vector3.up);
         Vector3 advance = front * (travel * lunge) + Vector3.up * (Mathf.Sin(elapsed * 12f) * .008f * modelHeight);
         enemy.SetPositionAndRotation(face + tilt * (stageEnemyPosition - face) + advance,
             tilt * stageEnemyRotation);
         Vector3 target = face + advance;
+        if (attackReady && attackHead != null)
+        {
+            // Follow only a limited amount of the animated head to avoid camera jumps.
+            Vector3 offset = attackHead.position - enemy.TransformPoint(attackHeadLocal);
+            target += Vector3.ClampMagnitude(offset, modelHeight * .14f) * .7f;
+        }
         float push = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, .12f, elapsed));
         float d = Mathf.Lerp(startDistance, endDistance + travel, push);
         // Keep safe model clearance while adding a quick optical punch and camera recoil.
@@ -208,11 +353,16 @@ public sealed class ESISGameOver : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < duration)
         {
-            if (stageReady && view != null) PoseCamera(elapsed);
-            fade = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.73f, duration, elapsed));
+            if (stageReady && view != null)
+            {
+                SampleAttack(elapsed);
+                PoseCamera(elapsed);
+            }
+            fade = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(attackReady ? .93f : .73f, duration, elapsed));
             yield return null;
             elapsed += Time.unscaledDeltaTime;
         }
+        StopAttack(false);
         voice.Stop();
         music.Stop();
         fade = 1f;
@@ -259,6 +409,7 @@ public sealed class ESISGameOver : MonoBehaviour
 
     private void OnDestroy()
     {
+        StopAttack(false);
         if (stageReady && SceneManager.GetActiveScene() == stageScene) RenderSettings.fog = previousFog;
         if (active == this) active = null;
     }

@@ -6,7 +6,7 @@ using UnityEngine.Events;
 [DisallowMultipleComponent]
 public sealed class ESISMissionSystem : MonoBehaviour
 {
-    public enum ObjectiveKind { ReadNote, CollectKey, UnlockDoor, ReachPoint, TurnOnLight }
+    public enum ObjectiveKind { ReadNote, CollectKey, UnlockDoor, ReachPoint, TurnOnLight, CompleteComputer, SolveCipher, RestorePower }
 
     [Serializable]
     public sealed class Objective
@@ -18,6 +18,9 @@ public sealed class ESISMissionSystem : MonoBehaviour
         public Transform point;
         [Min(.25f)] public float radius = 1.5f;
         public ESISLightSwitch lightSwitch;
+        public ESISComputerMinigame computer;
+        public ESISElectricalPanel powerPanel;
+        [Min(0)] public int powerCircuitIndex;
 
         public string Validate()
         {
@@ -25,14 +28,19 @@ public sealed class ESISMissionSystem : MonoBehaviour
             switch (kind)
             {
                 case ObjectiveKind.ReadNote:
+                case ObjectiveKind.SolveCipher:
                 case ObjectiveKind.CollectKey:
                     if (pickup == null) return "Falta el objeto recogible.";
-                    var expected = kind == ObjectiveKind.ReadNote ? ESISPickup.Kind.Note : ESISPickup.Kind.Key;
+                    var expected = kind == ObjectiveKind.CollectKey ? ESISPickup.Kind.Key : ESISPickup.Kind.Note;
+                    if (kind == ObjectiveKind.SolveCipher && (pickup.GetComponent<ESISCipherNote>() == null || !pickup.GetComponent<ESISCipherNote>().enabled || string.IsNullOrWhiteSpace(pickup.GetComponent<ESISCipherNote>().Solution))) return "Falta un cifrado válido.";
                     if (pickup.ItemKind != expected) return "Tipo de objeto incorrecto.";
                     return string.IsNullOrWhiteSpace(pickup.ItemId) ? "El objeto necesita un Item Id." : null;
                 case ObjectiveKind.UnlockDoor: return door == null ? "Falta la puerta." : null;
                 case ObjectiveKind.ReachPoint: return point == null || radius <= 0 ? "Falta el punto o el radio es inválido." : null;
                 case ObjectiveKind.TurnOnLight: return lightSwitch == null ? "Falta el interruptor." : null;
+                case ObjectiveKind.CompleteComputer: return computer == null ? "Falta la computadora." : null;
+                case ObjectiveKind.RestorePower:
+                    return powerPanel == null || !powerPanel.HasConfiguredCircuit(powerCircuitIndex) ? "Asigna un tablero y un índice de circuito válidos." : null;
                 default: return "Tipo de objetivo desconocido.";
             }
         }
@@ -41,6 +49,8 @@ public sealed class ESISMissionSystem : MonoBehaviour
         {
             switch (kind)
             {
+                case ObjectiveKind.SolveCipher:
+                    return pickup != null && player.Journal.HasSolved(pickup.ItemId);
                 case ObjectiveKind.ReadNote:
                     return pickup != null && player.Journal.HasRead(pickup.ItemId);
                 case ObjectiveKind.CollectKey:
@@ -56,6 +66,8 @@ public sealed class ESISMissionSystem : MonoBehaviour
                     return Mathf.Abs(offset.y) <= 1.2f && new Vector2(offset.x, offset.z).sqrMagnitude <= radius * radius;
                 case ObjectiveKind.TurnOnLight:
                     return lightSwitch != null && lightSwitch.IsOn;
+                case ObjectiveKind.CompleteComputer: return computer != null && computer.IsComplete;
+                case ObjectiveKind.RestorePower: return powerPanel != null && powerPanel.HasPower(powerCircuitIndex);
                 default: return false;
             }
         }
@@ -132,7 +144,7 @@ public sealed class ESISMissionSystem : MonoBehaviour
     {
         if (!ready || player == null || !player.isActiveAndEnabled || ESISGameOver.IsCaught || Time.timeScale <= 0f) return;
         // Let the player read the note before advancing the HUD. Existing gameplay continues.
-        if (player.Journal.IsOpen || (player.Inventory != null && player.Inventory.IsOpen)) return;
+        if (player.IsUsingComputer || player.IsUsingElectricalPanel || player.Journal.IsOpen || (player.Inventory != null && player.Inventory.IsOpen)) return;
         noticeRemaining = Mathf.Max(0f, noticeRemaining - Time.deltaTime);
         if (IsComplete || !objectives[current].Met(player)) return;
         current++;
@@ -158,7 +170,7 @@ public sealed class ESISMissionSystem : MonoBehaviour
     private void OnGUI()
     {
         if (ESISGameOver.IsCaught || Time.timeScale <= 0f) return;
-        if (player != null && (!player.isActiveAndEnabled || player.Journal.IsOpen || (player.Inventory != null && player.Inventory.IsOpen))) return;
+        if (player != null && (!player.isActiveAndEnabled || player.IsUsingComputer || player.IsUsingElectricalPanel || player.Journal.IsOpen || (player.Inventory != null && player.Inventory.IsOpen))) return;
         if (!ready && setupError == null) return;
         if (setupError == null && noticeRemaining <= 0f) return;
         float opacity = setupError != null ? 1f : Mathf.Clamp01(noticeRemaining / Mathf.Max(0.1f, hudFadeSeconds));

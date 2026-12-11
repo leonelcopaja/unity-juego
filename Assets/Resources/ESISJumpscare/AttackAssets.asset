@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c1e677301074b2f95a478f38bf0d141, type: 3}
+  m_Name: AttackAssets
+  m_EditorClassIdentifier: 
+  groundClip: {fileID: -203655887218126122, guid: bcc86693e4de4d5c8a7fb73d265ec9a7, type: 3}
+  groundAvatar: {fileID: 9000000, guid: 9858c689b5411c548b70d4c0e9967f13, type: 3}
+  upperClip: {fileID: -203655887218126122, guid: a9d3c82ada1e42e89bdd31e8d9909e62, type: 3}
+  upperAvatar: {fileID: 9000000, guid: 2f9357bd530df51458ab9d7fafdaf242, type: 3}
+  clipStartSeconds: 0
+  clipSpeed: 2.5

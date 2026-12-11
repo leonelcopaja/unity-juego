@@ -12,6 +12,38 @@ public class FirstPersonMapController : MonoBehaviour
     [SerializeField] private float runSpeed = 5.4f;
     [SerializeField] private float mouseSensitivity = 0.075f;
 
+    [Header("Agacharse y sigilo - V11")]
+    [SerializeField, Min(.1f)] private float crouchSpeed = 1.8f;
+    [SerializeField, Min(.65f)] private float crouchHeight = 1.1f;
+    [SerializeField, Min(1f)] private float crouchCameraSpeed = 9f;
+    [SerializeField, Min(0f)] private float crouchNoiseRadius = 1.2f;
+    [SerializeField, Min(0f)] private float walkNoiseRadius = 3.5f;
+    [SerializeField, Min(0f)] private float runNoiseRadius = 7f;
+    [SerializeField, Min(.1f)] private float crouchNoiseStride = .55f;
+    [SerializeField, Min(.1f)] private float walkNoiseStride = .75f;
+    [SerializeField, Min(.1f)] private float runNoiseStride = 1f;
+    private float standingHeight, standingStepOffset;
+    private Vector3 standingCenter, standingCameraLocal;
+    private bool crouching;
+    private float noiseTravel;
+    private int noiseSequence;
+    private float noiseAt = -100f, noiseRadius;
+    private Vector3 noisePosition;
+    public bool IsCrouching => crouching;
+    public Vector3 VisionTarget => characterController != null
+        ? transform.TransformPoint(characterController.center + Vector3.up * .10f)
+        : transform.position + Vector3.up;
+
+    // A short-lived footfall stimulus. Each enemy tracks its own last processed sequence.
+    public bool TryGetFootstepNoise(out int sequence, out Vector3 position, out float radius)
+    {
+        sequence = noiseSequence;
+        position = noisePosition;
+        radius = noiseRadius;
+        return isActiveAndEnabled && Time.timeScale > 0f && !ESISGameOver.IsCaught &&
+            sequence != 0 && radius > 0f && Time.time - noiseAt <= .6f;
+    }
+
     private CharacterController characterController;
     private float verticalSpeed;
     private float pitch;
@@ -19,6 +51,30 @@ public class FirstPersonMapController : MonoBehaviour
     private ESISDoor focusedDoor;
     private ESISLightSwitch focusedSwitch;
     private ESISPickup focusedPickup;
+    private ESISComputerMinigame focusedComputer, activeComputer;
+    public bool IsUsingComputer => activeComputer != null;
+    public bool IsUsingElectricalPanel => panelOpen;
+    private bool cursorBeforeComputer;
+    private void OpenComputer(ESISComputerMinigame computer)
+    {
+        if (computer == null || !computer.isActiveAndEnabled || panelOpen || pauseMenu.IsOpen || journal.IsOpen || inventory.IsOpen || ESISGameOver.IsCaught || Time.timeScale <= 0f) return;
+        activeComputer = computer;
+        cursorBeforeComputer = cursorCaptured;
+        focusedComputer = null; focusedDoor = null; focusedSwitch = null; focusedPickup = null; focusedPanel = null;
+        sprinting = false; noiseTravel = 0f; noiseAt = -100f;
+        if (footAudio != null) footAudio.Stop();
+        computer.Open();
+        SetCursorCaptured(false);
+    }
+    private void CloseComputer()
+    {
+        activeComputer = null; focusedComputer = null;
+        if (!ESISGameOver.IsCaught) SetCursorCaptured(cursorBeforeComputer);
+        resumeFrame = Time.frameCount;
+        interactHeld = Keyboard.current != null && Keyboard.current.eKey.isPressed;
+    }
+    private ESISElectricalPanel focusedPanel, openPanel;
+    private bool cursorBeforePanel, panelOpen;
     private ESISInventory inventory;
     private readonly ESISNoteJournal journal = new ESISNoteJournal();
     private bool cursorBeforeJournal;
@@ -86,6 +142,11 @@ public class FirstPersonMapController : MonoBehaviour
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
+        standingHeight = characterController.height;
+        standingCenter = characterController.center;
+        standingStepOffset = characterController.stepOffset;
+        if (viewCamera == null) viewCamera = GetComponentInChildren<Camera>();
+        if (viewCamera != null) standingCameraLocal = viewCamera.transform.localPosition;
         inventory = GetComponent<ESISInventory>();
         if (inventory == null) inventory = gameObject.AddComponent<ESISInventory>();
         personalAudio=gameObject.AddComponent<AudioSource>();personalAudio.spatialBlend=0;
@@ -109,12 +170,15 @@ public class FirstPersonMapController : MonoBehaviour
     public Camera BeginCapture()
     {
         pauseMenu.Close();
+        activeComputer = null; focusedComputer = null;
+        CloseElectricalPanel(false);
         if (footAudio != null) footAudio.Stop();
         if (personalAudio != null) personalAudio.Stop();
         if (breathingAudio != null) breathingAudio.Stop();
         if (inventory != null) inventory.SetOpen(false);
         journal.Close();
         focusedPickup = null;
+        focusedPanel = null;
         sprinting = false;
         focusedDoor = null;
         focusedSwitch = null;
@@ -213,8 +277,17 @@ public class FirstPersonMapController : MonoBehaviour
                 ResumeGame();
             return;
         }
-        if (resumeFrame == Time.frameCount || ESISGameOver.IsCaught) return;
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && !journal.IsOpen && !inventory.IsOpen)
+        if (resumeFrame == Time.frameCount || ESISGameOver.IsCaught || Time.timeScale <= 0f) return;
+        if (activeComputer != null)
+        {
+            UpdateFlashlight(Time.deltaTime);
+            if (!activeComputer.isActiveAndEnabled) { CloseComputer(); return; }
+            if (activeComputer.Tick(Time.unscaledDeltaTime, this)) return;
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) { CloseComputer(); return; }
+            if (keyboard != null) UpdateJournalMovement(keyboard);
+            return;
+        }
+        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && !journal.IsOpen && !inventory.IsOpen && !panelOpen)
         {
             OpenPause();
             return;
@@ -223,8 +296,16 @@ public class FirstPersonMapController : MonoBehaviour
         if (keyboard == null || mouse == null)
             return;
 
+        if (panelOpen)
+        {
+            if (openPanel == null || !openPanel.isActiveAndEnabled || keyboard.escapeKey.wasPressedThisFrame)
+                CloseElectricalPanel();
+            UpdateJournalMovement(keyboard);
+            return;
+        }
         if (journal.IsOpen)
         {
+            if (journal.Tick(Time.unscaledDeltaTime, this)) return;
             if (keyboard.escapeKey.wasPressedThisFrame || keyboard.jKey.wasPressedThisFrame)
                 CloseJournal();
             UpdateJournalMovement(keyboard);
@@ -250,7 +331,7 @@ public class FirstPersonMapController : MonoBehaviour
                 inventory.SetOpen(true);
                 SetCursorCaptured(false);
             }
-            focusedDoor = null; focusedSwitch = null; focusedPickup = null;
+            focusedDoor = null; focusedSwitch = null; focusedPickup = null; focusedPanel = null; focusedComputer = null;
             sprinting = false;
             if (footAudio != null) footAudio.Stop();
             interactHeld = keyboard.eKey.isPressed;
@@ -258,6 +339,7 @@ public class FirstPersonMapController : MonoBehaviour
         }
         if (inventory.IsOpen)
         {
+            noiseTravel = 0f;
             // Inventory is NOT a pause: time, enemies, flashlight and recovery continue.
             sprinting = false;
             if (characterController.isGrounded && verticalSpeed < 0f) verticalSpeed = -1.5f;
@@ -283,7 +365,12 @@ public class FirstPersonMapController : MonoBehaviour
         bool shiftHeld = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
         if (exhausted && !shiftHeld && stamina >= restartThreshold) exhausted = false;
         sprinting = false;
-        if (cursorCaptured) Move(keyboard);
+        if (cursorCaptured)
+        {
+            UpdateCrouch(keyboard);
+            Move(keyboard);
+        }
+        else noiseTravel = 0f;
         UpdateStamina(Time.deltaTime);
         UpdateBreathing(Time.deltaTime);
         FindInteraction();
@@ -294,6 +381,8 @@ public class FirstPersonMapController : MonoBehaviour
         if (cursorCaptured && !recaptureClick && mouse.leftButton.wasPressedThisFrame)
         {
             if (focusedPickup != null) InteractPickup(focusedPickup);
+            else if (focusedComputer != null) { OpenComputer(focusedComputer); return; }
+            else if (focusedPanel != null) { OpenElectricalPanel(focusedPanel); return; }
             else if (focusedSwitch != null) focusedSwitch.Toggle();
         }
         UpdateFootsteps(keyboard);
@@ -302,9 +391,11 @@ public class FirstPersonMapController : MonoBehaviour
     private void OpenPause()
     {
         if (ESISGameOver.IsCaught || pauseMenu.IsOpen) return;
-        focusedDoor = null; focusedSwitch = null; focusedPickup = null;
+        focusedDoor = null; focusedSwitch = null; focusedPickup = null; focusedPanel = null; focusedComputer = null;
         sprinting = false;
         if (footAudio != null) footAudio.Stop();
+        noiseTravel = 0f;
+        noiseAt = -100f;
         pauseMenu.Open(gameObject.scene);
         SetCursorCaptured(false);
     }
@@ -334,8 +425,37 @@ public class FirstPersonMapController : MonoBehaviour
 
     private void OnDisable()
     {
+        CloseElectricalPanel(false);
+        focusedPanel = null;
+        noiseTravel = 0f;
+        noiseAt = -100f;
+        if (footAudio != null) footAudio.Stop();
+        activeComputer = null; focusedComputer = null;
         // Never leave global time or audio paused when this player is removed.
         pauseMenu.Close();
+    }
+
+    private void OpenElectricalPanel(ESISElectricalPanel panel)
+    {
+        if (panel == null || !panel.isActiveAndEnabled || IsUsingComputer || Time.timeScale <= 0f || ESISGameOver.IsCaught || pauseMenu.IsOpen || journal.IsOpen || inventory.IsOpen) return;
+        cursorBeforePanel = cursorCaptured;
+        openPanel = panel;
+        panelOpen = true;
+        panel.ResetView();
+        focusedDoor = null; focusedSwitch = null; focusedPickup = null; focusedPanel = null; focusedComputer = null;
+        sprinting = false; noiseTravel = 0f; noiseAt = -100f;
+        if (footAudio != null) footAudio.Stop();
+        SetCursorCaptured(false);
+    }
+
+    private void CloseElectricalPanel(bool restoreCursor = true)
+    {
+        if (!panelOpen) return;
+        panelOpen = false;
+        openPanel = null;
+        if (restoreCursor && !ESISGameOver.IsCaught) SetCursorCaptured(cursorBeforePanel);
+        resumeFrame = Time.frameCount;
+        interactHeld = Keyboard.current != null && Keyboard.current.eKey.isPressed;
     }
 
     private bool InteractPickup(ESISPickup pickup)
@@ -355,6 +475,8 @@ public class FirstPersonMapController : MonoBehaviour
         focusedDoor = null;
         focusedSwitch = null;
         focusedPickup = null;
+        focusedPanel = null;
+        focusedComputer = null;
         sprinting = false;
         if (footAudio != null) footAudio.Stop();
         SetCursorCaptured(false);
@@ -368,6 +490,7 @@ public class FirstPersonMapController : MonoBehaviour
 
     private void UpdateJournalMovement(Keyboard keyboard)
     {
+        noiseTravel = 0f;
         // Like the inventory, the journal blocks movement but never pauses the world.
         sprinting = false;
         if (characterController.isGrounded && verticalSpeed < 0f) verticalSpeed = -1.5f;
@@ -397,7 +520,7 @@ public class FirstPersonMapController : MonoBehaviour
             RaycastHit hit = hits[i];
             Collider c = hit.collider;
             if (c == null || c.transform == transform || c.transform.IsChildOf(transform)) continue;
-            if (c.isTrigger && c.GetComponentInParent<ESISLightSwitch>() == null && c.GetComponentInParent<ESISPickup>() == null) continue;
+            if (c.isTrigger && c.GetComponentInParent<ESISLightSwitch>() == null && c.GetComponentInParent<ESISPickup>() == null && c.GetComponentInParent<ESISComputerMinigame>() == null && c.GetComponentInParent<ESISElectricalPanel>() == null) continue;
             if (hit.distance >= best) continue;
             best = hit.distance;
             nearest = hit;
@@ -410,7 +533,9 @@ public class FirstPersonMapController : MonoBehaviour
         focusedDoor = null;
         focusedSwitch = null;
         focusedPickup = null;
-        if (!cursorCaptured || viewCamera == null || (inventory != null && inventory.IsOpen) || journal.IsOpen) return;
+        focusedComputer = null;
+        focusedPanel = null;
+        if (panelOpen || !cursorCaptured || viewCamera == null || (inventory != null && inventory.IsOpen) || journal.IsOpen || IsUsingComputer) return;
         Transform cameraTransform = viewCamera.transform;
         Vector3 origin = cameraTransform.position;
         Vector3 direction = cameraTransform.forward;
@@ -422,11 +547,20 @@ public class FirstPersonMapController : MonoBehaviour
 
         // Direct hit on a switch: its actual visible collider, not its root pivot or forward axis.
         float pickupDistance = Mathf.Max(0f, pickupReach);
-        if (TryFirstInteractionHit(origin, direction, Mathf.Max(reach, pickupDistance), out var centerHit))
+        if (TryFirstInteractionHit(origin, direction, Mathf.Max(reach, pickupDistance, 2.25f), out var centerHit))
         {
             var item = centerHit.collider.GetComponentInParent<ESISPickup>();
             if (item != null && item.Available && centerHit.distance <= pickupDistance)
             { focusedPickup = item; focusedDoor = null; return; }
+            if (centerHit.distance <= 2.25f)
+            {
+                var computer = centerHit.collider.GetComponentInParent<ESISComputerMinigame>();
+                if (computer != null && computer.isActiveAndEnabled)
+                { focusedComputer = computer; focusedDoor = null; return; }
+            }
+            var panel = centerHit.collider.GetComponentInParent<ESISElectricalPanel>();
+            if (panel != null && panel.isActiveAndEnabled && centerHit.distance <= pickupDistance)
+            { focusedPanel = panel; focusedDoor = null; return; }
             if (centerHit.distance <= reach) focusedSwitch = centerHit.collider.GetComponentInParent<ESISLightSwitch>();
             if (focusedSwitch != null) return;
         }
@@ -462,14 +596,16 @@ public class FirstPersonMapController : MonoBehaviour
     }
     public bool TryInteract()
     {
-        if (pauseMenu.IsOpen || ESISGameOver.IsCaught) return false;
+        if (pauseMenu.IsOpen || ESISGameOver.IsCaught || Time.timeScale <= 0f || panelOpen || IsUsingComputer || journal.IsOpen || inventory.IsOpen) return false;
         FindInteraction();
         if(focusedPickup!=null) return InteractPickup(focusedPickup);
-        if(focusedSwitch!=null){focusedSwitch.Toggle();return true;}
+        if(focusedComputer!=null) { OpenComputer(focusedComputer); return IsUsingComputer; }
+        if(focusedPanel!=null){OpenElectricalPanel(focusedPanel);return true;}
+        if(focusedSwitch!=null){if(!focusedSwitch.HasPower)return false;focusedSwitch.Toggle();return true;}
         if(focusedDoor!=null) return focusedDoor.TryToggle(transform.position, inventory);
         return false;
     }
-    public bool TryClickSwitch(){if(pauseMenu.IsOpen || ESISGameOver.IsCaught)return false;FindInteraction();if(focusedSwitch==null)return false;focusedSwitch.Toggle();return true;}
+    public bool TryClickSwitch(){if(pauseMenu.IsOpen || ESISGameOver.IsCaught || Time.timeScale <= 0f || panelOpen || IsUsingComputer)return false;FindInteraction();if(focusedSwitch==null || !focusedSwitch.HasPower)return false;focusedSwitch.Toggle();return true;}
 
     private void Look(Mouse mouse)
     {
@@ -478,6 +614,81 @@ public class FirstPersonMapController : MonoBehaviour
         pitch = Mathf.Clamp(pitch - delta.y * mouseSensitivity, -82f, 82f);
         if (viewCamera != null)
             viewCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+    }
+
+    private void UpdateCrouch(Keyboard keyboard)
+    {
+        bool requested = keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed;
+        float targetHeight = Mathf.Min(standingHeight,
+            Mathf.Max(crouchHeight, characterController.radius * 2f + .02f));
+        if (requested && !crouching)
+        {
+            characterController.stepOffset = Mathf.Min(standingStepOffset, targetHeight * .45f);
+            // Keep the bottom of the capsule at the same height.
+            characterController.height = targetHeight;
+            characterController.center = standingCenter - Vector3.up * ((standingHeight - targetHeight) * .5f);
+            crouching = true;
+            noiseTravel = 0f;
+        }
+        else if (!requested && crouching && CanStand())
+        {
+            characterController.center = standingCenter;
+            characterController.height = standingHeight;
+            characterController.stepOffset = standingStepOffset;
+            crouching = false;
+            noiseTravel = 0f;
+        }
+        if (viewCamera != null)
+        {
+            float drop = standingHeight - characterController.height;
+            Vector3 worldOffset = transform.TransformVector(Vector3.down * drop);
+            Transform parent = viewCamera.transform.parent;
+            Vector3 offset = parent != null ? parent.InverseTransformVector(worldOffset) : worldOffset;
+            Vector3 target = standingCameraLocal + offset;
+            viewCamera.transform.localPosition = Vector3.MoveTowards(viewCamera.transform.localPosition,
+                target, crouchCameraSpeed * Time.deltaTime);
+        }
+    }
+
+    private bool CanStand()
+    {
+        // Test the additional upper volume rather than the floor-touching whole capsule.
+        // World dimensions also account for the scale of the player object.
+        float horizontalScale = Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.z));
+        float verticalScale = Mathf.Abs(transform.lossyScale.y);
+        float localRadius = characterController.radius;
+        float worldRadius = Mathf.Max(.01f, (localRadius - .015f) * horizontalScale);
+        Vector3 lower = transform.TransformPoint(characterController.center + Vector3.up *
+            Mathf.Max(0f, characterController.height * .5f - localRadius));
+        Vector3 upper = transform.TransformPoint(standingCenter + Vector3.up *
+            Mathf.Max(0f, standingHeight * .5f - localRadius));
+        // A small extra clearance above the head prevents standing into a low ceiling.
+        upper += transform.up * (.025f * verticalScale);
+        foreach (Collider obstacle in Physics.OverlapCapsule(lower, upper, worldRadius, ~0, QueryTriggerInteraction.Ignore))
+        {
+            if (obstacle == null || obstacle.transform == transform || obstacle.transform.IsChildOf(transform)) continue;
+            if (Physics.GetIgnoreLayerCollision(gameObject.layer, obstacle.gameObject.layer)) continue;
+            if (Physics.GetIgnoreCollision(characterController, obstacle)) continue;
+            return false;
+        }
+        return true;
+    }
+
+    private void RecordFootstepNoise(float planarDistance)
+    {
+        if (!characterController.isGrounded || planarDistance <= .08f * Time.deltaTime || planarDistance > 1.5f)
+        {
+            noiseTravel = 0f;
+            return;
+        }
+        float stride = crouching ? crouchNoiseStride : sprinting ? runNoiseStride : walkNoiseStride;
+        noiseTravel += planarDistance;
+        if (noiseTravel < Mathf.Max(.1f, stride)) return;
+        noiseTravel = 0f;
+        noiseSequence++;
+        noiseAt = Time.time;
+        noisePosition = transform.position;
+        noiseRadius = crouching ? crouchNoiseRadius : sprinting ? runNoiseRadius : walkNoiseRadius;
     }
 
     private void Move(Keyboard keyboard)
@@ -493,8 +704,8 @@ public class FirstPersonMapController : MonoBehaviour
             direction.Normalize();
 
         bool shiftHeld = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
-        bool sprintRequested = shiftHeld && !exhausted && stamina > 0f && direction.sqrMagnitude > .01f;
-        float speed = sprintRequested ? runSpeed : walkSpeed;
+        bool sprintRequested = !crouching && shiftHeld && !exhausted && stamina > 0f && direction.sqrMagnitude > .01f;
+        float speed = crouching ? crouchSpeed : sprintRequested ? runSpeed : walkSpeed;
         Vector3 beforeMove = transform.position;
         if (characterController.isGrounded && verticalSpeed < 0f)
             verticalSpeed = -1.5f;
@@ -505,6 +716,7 @@ public class FirstPersonMapController : MonoBehaviour
         // Drain only while actually moving, not while standing or pushing into a wall.
         float planarDistance = Vector3.ProjectOnPlane(transform.position - beforeMove, Vector3.up).magnitude;
         sprinting = sprintRequested && planarDistance > .35f * Time.deltaTime;
+        RecordFootstepNoise(planarDistance);
     }
 
     private void UpdateStamina(float dt)
@@ -594,7 +806,8 @@ public class FirstPersonMapController : MonoBehaviour
         if(clip==null)return;
         if(footAudio.clip!=clip){footAudio.clip=clip;footAudio.Play();}
         else if(!footAudio.isPlaying)footAudio.Play();
-        footAudio.pitch=running?1.15f:1f;
+        footAudio.pitch = crouching ? .82f : running ? 1.15f : 1f;
+        footAudio.volume = crouching ? .075f : .22f;
     }
 
     private void SetCursorCaptured(bool captured)
@@ -614,6 +827,11 @@ public class FirstPersonMapController : MonoBehaviour
             else if (action == ESISPauseMenu.Action.MainMenu) ChangeSceneFromPause(false);
             return;
         }
+        if (activeComputer != null)
+        {
+            if (activeComputer.Draw()) CloseComputer();
+            return;
+        }
         GUIStyle style = new GUIStyle(GUI.skin.box)
         {
             alignment = TextAnchor.MiddleLeft,
@@ -625,7 +843,12 @@ public class FirstPersonMapController : MonoBehaviour
         style.fontSize=Mathf.Clamp(Mathf.RoundToInt(Screen.width/85f),11,16);
         DrawStamina();
         DrawFlashlightBattery();
-        GUI.Box(new Rect(18, 18, Mathf.Min(1200,Screen.width-36), 38), "WASD MOVER · SHIFT CORRER · E PUERTAS · CLIC LUCES/OBJETOS · F LINTERNA · TAB INVENTARIO · R RECARGAR · J DIARIO · ESC PAUSA", style);
+        GUI.Box(new Rect(18, 18, Mathf.Min(1200,Screen.width-36), 38), "WASD MOVER · SHIFT CORRER · CTRL AGACHARSE · E PUERTAS · CLIC LUCES/OBJETOS · F LINTERNA · TAB INVENTARIO · R RECARGAR · J DIARIO · ESC PAUSA", style);
+        if (panelOpen)
+        {
+            if (openPanel == null || openPanel.Draw(inventory)) CloseElectricalPanel();
+            return;
+        }
         if (journal.IsOpen)
         {
             if (journal.Draw()) CloseJournal();
@@ -651,8 +874,22 @@ public class FirstPersonMapController : MonoBehaviour
                 pickupStyle.normal.textColor = new Color(.90f,.88f,.82f);
                 GUI.Label(new Rect(Screen.width*.5f-150,Screen.height*.5f+16,300,22),(focusedPickup.ItemKind == ESISPickup.Kind.Note ? "Clic para leer: " : "Clic para recoger: ") + focusedPickup.DisplayName,pickupStyle);
             }
+            else if(focusedComputer!=null&&handIcon!=null)
+            {
+                GUI.DrawTexture(new Rect(Screen.width*.5f-9,Screen.height*.5f-11,18,22),handIcon);
+                var pcStyle=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=12};
+                pcStyle.normal.textColor=new Color(.90f,.88f,.82f);
+                GUI.Label(new Rect(Screen.width*.5f-200,Screen.height*.5f+16,400,22),(focusedComputer.HasPower ? "Clic para usar: " : "Sin electricidad: ")+focusedComputer.DisplayName,pcStyle);
+            }
+            else if (focusedPanel != null && handIcon != null)
+            {
+                GUI.DrawTexture(new Rect(Screen.width*.5f-9,Screen.height*.5f-11,18,22),handIcon);
+                var panelStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 12 };
+                panelStyle.normal.textColor = new Color(.90f,.88f,.82f);
+                GUI.Label(new Rect(Screen.width*.5f-180,Screen.height*.5f+16,360,22),"Clic para revisar: " + focusedPanel.PanelName,panelStyle);
+            }
             else if(focusedSwitch!=null&&handIcon!=null)
-            {GUI.DrawTexture(new Rect(Screen.width*.5f-9,Screen.height*.5f-11,18,22),handIcon);var hintStyle=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=11};hintStyle.normal.textColor=new Color(.86f,.86f,.82f);GUI.Label(new Rect(Screen.width*.5f-90,Screen.height*.5f+16,180,19),focusedSwitch.IsOn?"Clic para apagar":"Clic para encender",hintStyle);}
+            {GUI.DrawTexture(new Rect(Screen.width*.5f-9,Screen.height*.5f-11,18,22),handIcon);var hintStyle=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=11};hintStyle.normal.textColor=new Color(.86f,.86f,.82f);GUI.Label(new Rect(Screen.width*.5f-90,Screen.height*.5f+16,180,19),!focusedSwitch.HasPower?"Sin electricidad":focusedSwitch.IsOn?"Clic para apagar":"Clic para encender",hintStyle);}
             else GUI.Label(new Rect(Screen.width * 0.5f - 6f, Screen.height * 0.5f - 10f, 12f, 20f), "+");
             GUI.color = Color.white;
         }

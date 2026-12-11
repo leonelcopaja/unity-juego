@@ -12,6 +12,17 @@ public class PatrullaNavMesh : MonoBehaviour
     private NavMeshAgent agent;
     private int indiceActual = 0;
     private Transform player;
+    private FirstPersonMapController playerController;
+    [Header("Sigilo y deteccion sonora - V11")]
+    [SerializeField] private bool hearingEnabled = true;
+    [SerializeField, Range(0f, 1f)] private float wallHearingFactor = .35f;
+    [SerializeField, Min(.1f)] private float hearingVerticalLimit = 1.6f;
+    [SerializeField, Min(.5f)] private float investigateDuration = 5f;
+    private int lastNoiseSequence;
+    private Vector3 lastSeenPosition;
+    private float investigateUntil = -100f;
+    private bool tracking, investigateArrived;
+    private readonly RaycastHit[] perceptionHits = new RaycastHit[24];
     private AudioSource movementAudio;
     private AudioClip walkSteps, runSteps;
     [SerializeField, Range(2.5f, 3f)] private float footstepRange = 3f;
@@ -43,7 +54,9 @@ public class PatrullaNavMesh : MonoBehaviour
     {
         if(route==null)route=new NavMeshPath();
         agent = GetComponent<NavMeshAgent>();
-        var controller=FindFirstObjectByType<FirstPersonMapController>();if(controller!=null)player=controller.transform;
+        var controller=FindAnyObjectByType<FirstPersonMapController>();
+        playerController = controller;
+        if(controller!=null)player=controller.transform;
         movementAudio=gameObject.AddComponent<AudioSource>();
         movementAudio.playOnAwake=false;
         movementAudio.spatialBlend=1f;
@@ -72,22 +85,82 @@ public class PatrullaNavMesh : MonoBehaviour
         if(agent==null){Start();if(agent==null)return;}
         if(!agent.isOnNavMesh)return;
         UpdateFootsteps();
-        if(player!=null)
+        if (player != null && playerController != null)
         {
-            var delta=player.position-transform.position;
-            RaycastHit hit=default;
-            bool inTerritory=IsAllowedHeight(player.position.y);
-            if(!inTerritory&&Time.time-lastSeen<3f){lastSeen=-100f;agent.ResetPath();}
-            bool visible=inTerritory&&delta.sqrMagnitude<64f&&!Physics.Linecast(transform.position+Vector3.up,player.position+Vector3.up,out hit,~0,QueryTriggerInteraction.Ignore);
-            if(!visible&&inTerritory&&delta.sqrMagnitude<64f&&hit.collider!=null)visible=hit.collider.GetComponentInParent<FirstPersonMapController>()!=null;
-            if(visible)lastSeen=Time.time;
-            // Capture only on direct sight, in the correct territory and at the same level.
-            if(visible && Mathf.Abs(delta.y)<0.9f && delta.sqrMagnitude<=captureDistance*captureDistance)
+            Vector3 delta = player.position - transform.position;
+            bool inTerritory = IsAllowedHeight(player.position.y);
+            bool visible = inTerritory && delta.sqrMagnitude < 64f &&
+                !HasOcclusion(transform.position + Vector3.up, playerController.VisionTarget);
+            if (visible)
             {
-                var controller=player.GetComponent<FirstPersonMapController>();
-                if(controller!=null && ESISGameOver.TryCapture(controller,this))return;
+                lastSeen = Time.time;
+                lastSeenPosition = player.position;
+                investigateUntil = -100f;
             }
-            if(inTerritory&&Time.time-lastSeen<3f){agent.speed=2.25f;if(Time.time>=nextRouteCheck){nextRouteCheck=Time.time+.35f;if(TryGetAllowedDestination(player.position,out var safe))agent.SetDestination(safe);else {lastSeen=-100f;agent.ResetPath();}}if(Time.time-lastSeen<3f)return;}
+            // Direct visual contact is still required for capture, regardless of posture.
+            if (visible && Mathf.Abs(delta.y) < .9f && delta.sqrMagnitude <= captureDistance * captureDistance)
+            {
+                if (ESISGameOver.TryCapture(playerController, this)) return;
+            }
+            bool heard = TryHear(out Vector3 heardPosition);
+            // Pursue the last visible position, not the current hidden player position.
+            if (inTerritory && Time.time - lastSeen < 3f)
+            {
+                agent.speed = 2.25f;
+                if (!tracking || Time.time >= nextRouteCheck)
+                {
+                    nextRouteCheck = Time.time + .35f;
+                    if (TryGetAllowedDestination(lastSeenPosition, out var safe) && agent.SetDestination(safe))
+                        tracking = true;
+                    else { lastSeen = -100f; agent.ResetPath(); tracking = false; }
+                }
+                if (Time.time - lastSeen < 3f) return;
+            }
+            else lastSeen = -100f;
+
+            // A sound has its own position and expiry; it cannot teleport the enemy
+            // through walls, between forbidden territories or to unreachable points.
+            if (heard && TryGetAllowedDestination(heardPosition, out var soundDestination))
+            {
+                if (agent.SetDestination(soundDestination))
+                {
+                    // Give the agent time to travel before starting its search wait.
+                    float pathLength = 0f;
+                    Vector3 previous = transform.position;
+                    foreach (Vector3 corner in route.corners)
+                    {
+                        pathLength += Vector3.Distance(previous, corner);
+                        previous = corner;
+                    }
+                    investigateUntil = Time.time + Mathf.Clamp(pathLength / .7f + investigateDuration + 1f,
+                        investigateDuration, 30f);
+                    investigateArrived = false;
+                    tracking = true;
+                }
+            }
+            if (Time.time < investigateUntil)
+            {
+                agent.speed = .7f; // retain the original patrol speed for investigation
+                if (agent.pathPending || (agent.hasPath && agent.remainingDistance > distanciaLlegada)) return;
+                // Wait briefly at the sound's location before resuming the patrol.
+                if (!investigateArrived)
+                {
+                    investigateArrived = true;
+                    investigateUntil = Mathf.Min(investigateUntil, Time.time + investigateDuration);
+                    if (agent.hasPath) agent.ResetPath();
+                }
+                return;
+            }
+        }
+        if (tracking)
+        {
+            tracking = false;
+            investigateUntil = -100f;
+            agent.ResetPath();
+            agent.speed = .7f;
+            IrAlSiguientePunto();
+            nextPatrolAttempt = Time.time + 1f;
+            return;
         }
         agent.speed=.7f;
         if (puntosPatrulla == null || puntosPatrulla.Length == 0) return;
@@ -98,6 +171,48 @@ public class PatrullaNavMesh : MonoBehaviour
             indiceActual = (indiceActual + 1) % puntosPatrulla.Length;
             IrAlSiguientePunto();
         }
+    }
+
+    private bool HasOcclusion(Vector3 origin, Vector3 target)
+    {
+        Vector3 ray = target - origin;
+        float length = ray.magnitude;
+        if (length <= .001f) return false;
+        int count = Physics.RaycastNonAlloc(origin, ray / length, perceptionHits, length, ~0, QueryTriggerInteraction.Ignore);
+        RaycastHit[] hits = perceptionHits;
+        if (count == perceptionHits.Length)
+        {
+            hits = Physics.RaycastAll(origin, ray / length, length, ~0, QueryTriggerInteraction.Ignore);
+            count = hits.Length;
+        }
+        for (int i = 0; i < count; i++)
+        {
+            Collider collider = hits[i].collider;
+            if (collider == null) continue;
+            Transform t = collider.transform;
+            if (t == transform || t.IsChildOf(transform)) continue;
+            if (player != null && (t == player || t.IsChildOf(player))) continue;
+            return true;
+        }
+        return false;
+    }
+
+    private bool TryHear(out Vector3 position)
+    {
+        position = default;
+        if (!hearingEnabled || playerController == null ||
+            !playerController.TryGetFootstepNoise(out int sequence, out Vector3 source, out float radius) ||
+            sequence == lastNoiseSequence) return false;
+        lastNoiseSequence = sequence;
+        if (!IsAllowedHeight(source.y) || Mathf.Abs(source.y - transform.position.y) > hearingVerticalLimit)
+            return false;
+        float distance = Vector3.Distance(source, transform.position);
+        if (distance > radius) return false;
+        if (HasOcclusion(transform.position + Vector3.up * .8f, source + Vector3.up * .6f))
+            radius *= wallHearingFactor;
+        if (distance > radius) return false;
+        position = source;
+        return true;
     }
 
     private void UpdateFootsteps()

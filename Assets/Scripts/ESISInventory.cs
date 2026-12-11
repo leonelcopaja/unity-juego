@@ -23,6 +23,22 @@ public sealed class ESISInventory : MonoBehaviour
     {
         get { int n = 0; foreach (var slot in slots) if (slot != null && slot.kind == ESISPickup.Kind.Battery) n += slot.count; return n; }
     }
+    public int FuseCount
+    {
+        get { int n = 0; foreach (var slot in slots) if (slot != null && slot.kind == ESISPickup.Kind.Fuse) n += slot.count; return n; }
+    }
+    public bool TryConsumeFuse()
+    {
+        if (ESISGameOver.IsCaught || Time.timeScale <= 0f) return false;
+        for (int i = 0; i < Capacity; i++)
+        {
+            var slot = slots[i];
+            if (slot == null || slot.kind != ESISPickup.Kind.Fuse || slot.count <= 0) continue;
+            if (--slot.count == 0) slots[i] = null;
+            Notify("Fusible instalado"); Sound(.25f); return true;
+        }
+        Notify("No tienes fusibles"); return false;
+    }
     private void Awake()
     {
         audioSource = gameObject.AddComponent<AudioSource>();
@@ -45,8 +61,8 @@ public sealed class ESISInventory : MonoBehaviour
         {
             var slot = slots[i];
             if (slot == null) { if (free < 0) free = i; continue; }
-            if (pickup.ItemKind == ESISPickup.Kind.Battery && slot.kind == pickup.ItemKind && slot.count < BatteryStack)
-            { slot.count++; Notify("Pila recogida"); Sound(); return true; }
+            if ((pickup.ItemKind == ESISPickup.Kind.Battery || pickup.ItemKind == ESISPickup.Kind.Fuse) && slot.kind == pickup.ItemKind && slot.count < BatteryStack)
+            { slot.count++; Notify(pickup.ItemKind == ESISPickup.Kind.Fuse ? "Fusible recogido" : "Pila recogida"); Sound(); return true; }
         }
         if (free < 0) { Notify("Inventario lleno"); return false; }
         slots[free] = new Slot { kind = pickup.ItemKind, id = pickup.ItemId, label = pickup.DisplayName,
@@ -133,6 +149,14 @@ public sealed class ESISInventory : MonoBehaviour
                 Fill(new Rect(cx+13,cy+1,3,7),gold);
                 GUI.Label(new Rect(r.x+2,r.y+29,r.width-4,r.height-29),slot.label,Label(11,TextAnchor.MiddleCenter,ink));
             }
+            else if (slot != null && slot.kind == ESISPickup.Kind.Fuse)
+            {
+                float cx = r.center.x, cy = r.y+17f;
+                Fill(new Rect(cx-17,cy-5,34,10),new Color(.70f,.66f,.53f));
+                Fill(new Rect(cx-18,cy-6,7,12),ink);
+                Fill(new Rect(cx+11,cy-6,7,12),ink);
+                GUI.Label(new Rect(r.x+2,r.y+29,r.width-4,r.height-29),"Fusible x"+slot.count,Label(11,TextAnchor.MiddleCenter,ink));
+            }
             else GUI.Label(r, slot == null ? "—" : slot.label,Label(12,TextAnchor.MiddleCenter,ink));
         }
         Slot current = slots[selected];
@@ -150,6 +174,6 @@ public sealed class ESISInventory : MonoBehaviour
             if (GUI.Button(new Rect(x+16,buttonY,Mathf.Min(160,w-32),29),"Usar pila")) UseBattery(player);
             GUI.enabled=old;
         }
-        GUI.Label(new Rect(x+16,buttonY,w-32,29),"Pilas: "+BatteryCount,Label(12,TextAnchor.MiddleRight,ink));
+        GUI.Label(new Rect(x+16,buttonY,w-32,29),"Pilas: "+BatteryCount+"  |  Fusibles: "+FuseCount,Label(12,TextAnchor.MiddleRight,ink));
     }
 }

@@ -68,7 +68,7 @@ public class PatrullaNavMesh : MonoBehaviour
 
     void Update()
     {
-        if(captured || ESISGameOver.IsCaught)return;
+        if(Time.timeScale <= 0f || captured || ESISGameOver.IsCaught)return;
         if(agent==null){Start();if(agent==null)return;}
         if(!agent.isOnNavMesh)return;
         UpdateFootsteps();

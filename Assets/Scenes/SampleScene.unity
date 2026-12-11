@@ -145321,7 +145321,7 @@ MonoBehaviour:
   pickupReach: 2.25
   switchReach: 2.25
   switchAimTolerance: 0.055
-  flashlightBatterySeconds: 120
+  flashlightBatterySeconds: 60
   flashlightIntensity: 6.5
   flashlightRange: 18
   flashlightSpotAngle: 62
@@ -228789,7 +228789,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.3
-  m_Speed: 0.7
+  m_Speed: 0.9
   m_Acceleration: 12
   avoidancePriority: 50
   m_AngularSpeed: 120

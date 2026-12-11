@@ -37,7 +37,7 @@ public sealed class ESISInventory : MonoBehaviour
 
     public bool TryAdd(ESISPickup pickup)
     {
-        if (pickup == null || !pickup.Available) return false;
+        if (pickup == null || !pickup.Available || pickup.ItemKind == ESISPickup.Kind.Note) return false;
         if (pickup.ItemKind == ESISPickup.Kind.Key && HasKey(pickup.ItemId))
         { Notify("Ya tienes esta llave"); return false; }
         if (pickup.ItemKind == ESISPickup.Kind.Note && HasNote(pickup.ItemId))

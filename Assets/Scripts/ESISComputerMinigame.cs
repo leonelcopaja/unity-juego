@@ -166,6 +166,7 @@ public sealed class ESISComputerMinigame : MonoBehaviour
         fileReceived = true;
         examScore = sender.examScore;
         Log("RECIBIDO: examen.txt desde " + sender.ExpectedAddress + " · Nota: " + examScore + " / 8.");
+        if (computerName.StartsWith("PASS PC 01", StringComparison.Ordinal)) Log("PASS: EVALUACIÓN APROBADA. SESIÓN CERRADA. EVACUACIÓN AUTORIZADA.");
     }
 
     private void Execute()
@@ -210,6 +211,8 @@ public sealed class ESISComputerMinigame : MonoBehaviour
                 {
                     if (mode == Mode.Receiver) { Log("Esta PC solo recibe el examen. Envíalo desde la PC 02."); break; }
                     if (IsComplete) { Log("examen.txt ya enviado."); break; }
+                    if (mode == Mode.NetworkTerminal && computerName.StartsWith("PASS PR-B", StringComparison.Ordinal) && !connectionChecked)
+                    { ConsoleError("Comprueba primero la conexión con ping."); break; }
                     if (mode == Mode.ExamAndNetwork)
                     {
                         if (!examPassed) { Log("Debes aprobar el examen antes de enviarlo."); break; }
@@ -312,6 +315,7 @@ public sealed class ESISComputerMinigame : MonoBehaviour
             {
                 GUILayout.Label("CONSOLA DE RED SIMULADA"+(IsComplete?" · COMPLETADA":""),body);
                 if (mode == Mode.Receiver) GUILayout.Label(fileReceived ? "RECIBIDO: examen.txt · Nota: " + examScore + " / 8" : "RECEPTORA · Esperando examen.txt",body);
+                if (mode == Mode.Receiver && fileReceived && computerName.StartsWith("PASS PC 01", StringComparison.Ordinal)) GUILayout.Label("PASS: SESIÓN CERRADA · EVACUACIÓN AUTORIZADA",body);
                 if (mode == Mode.ExamAndNetwork) GUILayout.Label(IsComplete ? "Archivo entregado correctamente." : "Archivo listo: examen.txt · Nota: " + examScore + " / 8",body);
                 scroll=GUILayout.BeginScrollView(scroll,GUILayout.ExpandHeight(true));
                 foreach(string line in history) GUILayout.Label(line,body);

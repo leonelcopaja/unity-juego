@@ -108,6 +108,9 @@ public sealed class ESISMissionSystem : MonoBehaviour
         objectives = steps;
     }
 
+    // Campaign changes only the title; progress and references remain intact.
+    public void SetCampaignTitle(string title) { missionName = title; }
+
     private void Start()
     {
         if (player == null)

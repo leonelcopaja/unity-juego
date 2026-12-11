@@ -9,6 +9,10 @@ public class PatrullaNavMesh : MonoBehaviour
     public Transform[] puntosPatrulla;
     public float distanciaLlegada = 0.8f;
 
+    [Header("Velocidad de enemigos - V15")]
+    [SerializeField, Min(0.1f)] private float patrolSpeed = 1.2f;
+    [SerializeField, Min(0.1f)] private float chaseSpeed = 3.9f;
+
     private NavMeshAgent agent;
     private int indiceActual = 0;
     private Transform player;
@@ -106,7 +110,7 @@ public class PatrullaNavMesh : MonoBehaviour
             // Pursue the last visible position, not the current hidden player position.
             if (inTerritory && Time.time - lastSeen < 3f)
             {
-                agent.speed = 2.25f;
+                agent.speed = chaseSpeed;
                 if (!tracking || Time.time >= nextRouteCheck)
                 {
                     nextRouteCheck = Time.time + .35f;
@@ -132,7 +136,7 @@ public class PatrullaNavMesh : MonoBehaviour
                         pathLength += Vector3.Distance(previous, corner);
                         previous = corner;
                     }
-                    investigateUntil = Time.time + Mathf.Clamp(pathLength / .7f + investigateDuration + 1f,
+                    investigateUntil = Time.time + Mathf.Clamp(pathLength / Mathf.Max(.1f, patrolSpeed) + investigateDuration + 1f,
                         investigateDuration, 30f);
                     investigateArrived = false;
                     tracking = true;
@@ -140,7 +144,7 @@ public class PatrullaNavMesh : MonoBehaviour
             }
             if (Time.time < investigateUntil)
             {
-                agent.speed = .7f; // retain the original patrol speed for investigation
+                agent.speed = patrolSpeed; // Investigation uses patrol speed.
                 if (agent.pathPending || (agent.hasPath && agent.remainingDistance > distanciaLlegada)) return;
                 // Wait briefly at the sound's location before resuming the patrol.
                 if (!investigateArrived)
@@ -157,12 +161,12 @@ public class PatrullaNavMesh : MonoBehaviour
             tracking = false;
             investigateUntil = -100f;
             agent.ResetPath();
-            agent.speed = .7f;
+            agent.speed = patrolSpeed;
             IrAlSiguientePunto();
             nextPatrolAttempt = Time.time + 1f;
             return;
         }
-        agent.speed=.7f;
+        agent.speed=patrolSpeed;
         if (puntosPatrulla == null || puntosPatrulla.Length == 0) return;
 
         if (Time.time>=nextPatrolAttempt&&!agent.pathPending && (!agent.hasPath || agent.remainingDistance <= distanciaLlegada))
@@ -233,7 +237,7 @@ public class PatrullaNavMesh : MonoBehaviour
             stepTravel=0f;
             return;
         }
-        bool chasing=agent.velocity.magnitude>1.15f;
+        bool chasing=agent.velocity.magnitude > (patrolSpeed + chaseSpeed) * .5f;
         float stride=chasing?chaseStepDistance:patrolStepDistance;
         stepTravel+=distance;
         if(stepTravel<stride || Time.time<nextStepTime)return;
